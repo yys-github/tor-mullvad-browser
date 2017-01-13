@@ -92,4 +92,7 @@ GENERATED_FILES["license.html"].inputs = [
     # tor-browser#43901.
 ]
 
+if CONFIG["BASE_BROWSER_UPDATE"]:
+    DEFINES["BASE_BROWSER_UPDATE"] = True
+
 JAR_MANIFESTS += ["jar.mn"]
