@@ -279,4 +279,11 @@ export var AppConstants = Object.freeze({
   USE_LIBZ_RS: @USE_LIBZ_RS_BOOL@,
 
   MOZ_DIAGNOSTIC_ASSERT_ENABLED: @MOZ_DIAGNOSTIC_ASSERT_ENABLED_BOOL@,
+
+  BASE_BROWSER_UPDATE:
+#ifdef BASE_BROWSER_UPDATE
+    true,
+#else
+    false,
+#endif
 });
