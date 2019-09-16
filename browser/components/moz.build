@@ -83,6 +83,7 @@ DIRS += [
     "webrtc",
     "widgets",
     "torcircuit",
+    "torpreferences",
 ]
 
 DIRS += ["build"]
