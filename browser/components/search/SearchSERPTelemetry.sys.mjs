@@ -409,8 +409,6 @@ class TelemetryHandler {
    *   Resolves once initialization has completed.
    */
   init() {
-    this.#initPromise ??= this.#init();
-    return this.#initPromise;
   }
 
   async #init() {
