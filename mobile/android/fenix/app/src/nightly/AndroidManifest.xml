@@ -30,7 +30,7 @@
         <provider
             android:name=".perf.ProfilerProvider"
             android:authorities="${applicationId}.profiler"
-            android:exported="true"
+            android:exported="false"
             android:enabled="true"
             tools:ignore="ExportedContentProvider"
             tools:replace="android:exported,android:enabled" />
