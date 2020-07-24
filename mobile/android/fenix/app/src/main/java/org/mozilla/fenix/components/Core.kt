@@ -63,14 +63,10 @@ import mozilla.components.feature.recentlyclosed.RecentlyClosedTabsStorage
 import mozilla.components.feature.search.SearchApplicationName
 import mozilla.components.feature.search.SearchDeviceType
 import mozilla.components.feature.search.SearchUpdateChannel
-import mozilla.components.feature.search.middleware.AdsTelemetryMiddleware
 import mozilla.components.feature.search.middleware.SearchExtraParams
 import mozilla.components.feature.search.middleware.SearchMiddleware
 import mozilla.components.feature.search.region.RegionMiddleware
 import mozilla.components.feature.search.storage.SearchEngineSelectorConfig
-import mozilla.components.feature.search.telemetry.SerpTelemetryRepository
-import mozilla.components.feature.search.telemetry.ads.AdsTelemetry
-import mozilla.components.feature.search.telemetry.incontent.InContentTelemetry
 import mozilla.components.feature.session.HistoryDelegate
 import mozilla.components.feature.session.middleware.LastAccessMiddleware
 import mozilla.components.feature.session.middleware.undo.UndoMiddleware
@@ -193,7 +189,7 @@ class Core(
                 dohExceptionsList = context.components.settings.dohExceptionsList.toList(),
                 globalPrivacyControlEnabled = context.components.settings.shouldEnableGlobalPrivacyControl,
                 fdlibmMathEnabled = FxNimbus.features.fingerprintingProtection.value().fdlibmMath,
-                emailTrackerBlockingPrivateBrowsing = true,
+                emailTrackerBlockingPrivateBrowsing = false,
                 userCharacteristicPingCurrentVersion = FxNimbus.features.userCharacteristics.value().currentVersion,
                 getDesktopMode = {
                     store.state.desktopMode
@@ -323,18 +319,6 @@ class Core(
         }
     }
 
-    /**
-     * Retained so that its [mozilla.appservices.remotesettings.RemoteSettingsClient] stays reachable for the lifetime
-     * of the process. application-services only holds a weak reference to each client and skips collections whose
-     * client has been collected, so a short-lived repository would opt `search-telemetry-v2` out of syncing entirely.
-     */
-    val serpTelemetryRepository by lazyMonitored {
-        SerpTelemetryRepository(
-            collectionName = COLLECTION_NAME,
-            remoteSettingsService = context.components.remoteSettingsService.value,
-        )
-    }
-
     /** The [BrowserStore] holds the global [BrowserState]. */
     val store by lazyMonitored {
         val searchExtraParamsNimbus = FxNimbus.features.searchExtraParams.value()
@@ -376,7 +360,7 @@ class Core(
                         ),
                 ),
                 ReaderViewMiddleware(),
-                TelemetryMiddleware(context, context.components.settings, metrics, crashReporter),
+                // TelemetryMiddleware(context, context.components.settings, metrics, crashReporter),
                 ThumbnailsMiddleware(thumbnailStorage),
                 UndoMiddleware(context.components.settings.getUndoDelay()),
                 RegionMiddleware(context, locationService, applicationScope = applicationScope),
@@ -389,7 +373,7 @@ class Core(
                 ),
                 RecordingDevicesMiddleware(context, context.components.notificationsDelegate),
                 PromptMiddleware(),
-                AdsTelemetryMiddleware(adsTelemetry),
+                // AdsTelemetryMiddleware(adsTelemetry),
                 LastMediaAccessMiddleware(),
                 HistoryMetadataMiddleware(historyMetadataService),
                 ProtectionsDashboardMiddleware(protectionsStorage),
@@ -435,6 +419,7 @@ class Core(
                 // Install the "icons" WebExtension to automatically load icons for every visited website.
                 icons.install(engine, this)
 
+                /*
                 applicationScope.launch {
                     val providerList = serpTelemetryRepository.updateProviderList()
                     // Install the "ads" WebExtension to get the links in an partner page.
@@ -442,6 +427,7 @@ class Core(
                     // Install the "cookies" WebExtension and tracks user interaction with SERPs.
                     searchTelemetry.install(engine, this@apply, providerList)
                 }
+                */
 
                 WebNotificationFeature(
                     context,
@@ -506,13 +492,13 @@ class Core(
         context.components.analytics.metrics
     }
 
-    val adsTelemetry by lazyMonitored {
-        AdsTelemetry()
-    }
+    // val adsTelemetry by lazyMonitored {
+    //     AdsTelemetry()
+    // }
 
-    val searchTelemetry by lazyMonitored {
-        InContentTelemetry()
-    }
+    // val searchTelemetry by lazyMonitored {
+    //     InContentTelemetry()
+    // }
 
     /** Shortcut component for managing shortcuts on the device home screen. */
     val webAppShortcutManager by lazyMonitored {
