@@ -279,7 +279,7 @@
     <color name="spinner_selected_item">#1415141A</color>
 
     <!-- Icon colors -->
-    <color name="mozac_ui_icons_fill" tools:ignore="UnusedResources">@color/fx_mobile_on_surface</color>
+    <color name="mozac_ui_icons_fill" tools:ignore="UnusedResources">@color/novaWhite</color>
 
     <!-- Add-ons colors -->
     <color name="mozac_feature_addons_messagebar_error_background_color" tools:ignore="UnusedResources">@color/fx_mobile_layer_color_critical</color>
@@ -298,4 +298,9 @@
     <color name="search_bar_widget_background">@color/novaWhite</color>
     <color name="search_bar_widget_button_background">@color/novaGray10</color>
     <color name="search_bar_widget_divider">@color/novaGray15</color>
+
+    <!-- TorHomepage gradient colors -->
+    <color name="tor_homepage_gradient_start">#7529A7</color>
+    <color name="tor_homepage_gradient_middle">#492E85</color>
+    <color name="tor_homepage_gradient_end">#383372</color>
 </resources>

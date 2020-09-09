@@ -34,15 +34,6 @@ class SupportUtilsTest {
             ),
         )
         assertEquals(
-            "https://support.mozilla.org/1/firefox/20/Android/fr/tracking-protection-firefox-android",
-            SupportUtils.getSumoURLForTopic(
-                mockContext("2 0"),
-                SupportUtils.SumoTopic.TRACKING_PROTECTION,
-                Locale.forLanguageTag("fr"),
-                useMobilePage = false,
-            ),
-        )
-        assertEquals(
             "https://support.mozilla.org/1/mobile/1.6/Android/en-US/configure-dns-over-https-protection-levels-firefox-android#w_what-is-a-local-provider",
             SupportUtils.getSumoURLForTopic(
                 mockContext("1.6"),
@@ -90,6 +81,18 @@ class SupportUtilsTest {
         assertEquals(
             "https://www.mozilla.org/zh/privacy/firefox/",
             SupportUtils.getMozillaPageUrl(SupportUtils.MozillaPage.PRIVACY_NOTICE, Locale.forLanguageTag("zh")),
+        )
+    }
+
+    @Test
+    fun getTorPageUrl() {
+        assertEquals(
+            "https://tb-manual.torproject.org/mobile-tor",
+            SupportUtils.getTorHelpPageUrl()
+        )
+        assertEquals(
+            "https://www.torproject.org/releases/",
+            SupportUtils.getTorWhatsNewUrl()
         )
     }
 
