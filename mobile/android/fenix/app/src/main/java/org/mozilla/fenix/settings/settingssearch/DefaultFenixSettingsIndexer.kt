@@ -364,7 +364,6 @@ class DefaultFenixSettingsIndexer(
                 add(PreferenceFileInformation.DefaultSearchEnginePreferences)
                 add(PreferenceFileInformation.DownloadsSettingsPreferences)
                 add(PreferenceFileInformation.HomePreferences)
-                add(PreferenceFileInformation.OpenLinksInAppsPreferences)
                 add(PreferenceFileInformation.PrivateBrowsingPreferences)
                 add(PreferenceFileInformation.SearchSettingsPreferences)
                 add(PreferenceFileInformation.SiteSettingsPreferences)
