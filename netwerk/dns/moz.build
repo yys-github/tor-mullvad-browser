@@ -140,3 +140,7 @@ SOURCE_HEADERS += [
     "TRR.h",
     "TRRQuery.h",
 ]
+
+XPIDL_SOURCES += ["IOnionAliasService.idl"]
+UNIFIED_SOURCES += ["OnionAliasService.cpp"]
+EXPORTS.torproject += ["OnionAliasService.h"]
