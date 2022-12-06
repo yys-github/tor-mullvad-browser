@@ -29,5 +29,3 @@
     locale/browser/taskbar.properties              (%chrome/browser/taskbar.properties)
     locale/browser/downloads/downloads.properties  (%chrome/browser/downloads/downloads.properties)
 % locale browser-region @AB_CD@ %locale/browser-region/
-# the following files are browser-specific overrides
-    locale/browser/appstrings.properties       (%chrome/overrides/appstrings.properties)
