@@ -82,6 +82,7 @@ DIRS += [
     "urlbar",
     "webrtc",
     "widgets",
+    "torcircuit",
 ]
 
 DIRS += ["build"]
