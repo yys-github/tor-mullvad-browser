@@ -159,6 +159,7 @@ MOZ_SRC_FILES += [
     "SecurityLevelNotification.sys.mjs",
     "SerialDeviceSharingHelper.sys.mjs",
     "TorStrings.sys.mjs",
+    "TorUIUtils.sys.mjs",
     "UIDensityTelemetry.sys.mjs",
 ]
 
