@@ -39,6 +39,7 @@ class AboutHomeBinding(
                                 R.id.browserFragment,
                                 R.id.menuFragment,
                                 R.id.menuDialogFragment,
+                                R.id.torConnectionAssistFragment,
                             )
                             .contains(navController.currentDestination?.id)
                 ) {
