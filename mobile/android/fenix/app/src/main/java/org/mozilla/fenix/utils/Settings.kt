@@ -3580,4 +3580,9 @@ class Settings(
                 powerSavingModeAutoPreference = false
             }
         }
+
+    var quickStart by booleanPreference(
+        appContext.getPreferenceKey(R.string.pref_key_quick_start),
+        default = false,
+    )
 }
