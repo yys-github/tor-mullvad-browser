@@ -11,6 +11,7 @@ import androidx.preference.PreferenceFragmentCompat
 import kotlinx.coroutines.CoroutineScope
 import mozilla.components.concept.fetch.Client
 import mozilla.components.concept.sync.Profile
+import mozilla.components.lib.crash.R as crashR
 import mozilla.components.service.fxa.manager.FxaAccountManager
 import org.mozilla.fenix.R
 import org.mozilla.fenix.settings.requirePreference

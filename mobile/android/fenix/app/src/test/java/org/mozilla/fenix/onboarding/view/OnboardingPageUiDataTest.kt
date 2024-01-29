@@ -4,6 +4,7 @@
 
 package org.mozilla.fenix.onboarding.view
 
+import mozilla.components.lib.crash.R as crashR
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.mozilla.fenix.R
@@ -54,7 +55,7 @@ class OnboardingPageUiDataTest {
 val defaultBrowserPageUiData =
     OnboardingPageUiData(
         type = OnboardingPageUiData.Type.DEFAULT_BROWSER,
-        imageRes = R.drawable.ic_onboarding_welcome,
+        imageRes = crashR.drawable.mozac_lib_crash_notification,
         title = "default browser title",
         description = "default browser body with link text",
         primaryButtonLabel = "default browser primary button text",
@@ -64,7 +65,7 @@ val defaultBrowserPageUiData =
 val syncPageUiData =
     OnboardingPageUiData(
         type = OnboardingPageUiData.Type.SYNC_SIGN_IN,
-        imageRes = R.drawable.ic_onboarding_sync,
+        imageRes = crashR.drawable.mozac_lib_crash_notification,
         title = "sync title",
         description = "sync body",
         primaryButtonLabel = "sync primary button text",
@@ -74,7 +75,7 @@ val syncPageUiData =
 val termsOfServicePageUiData =
     OnboardingPageUiData(
         type = OnboardingPageUiData.Type.TERMS_OF_SERVICE,
-        imageRes = R.drawable.nova_onboarding_tou,
+        imageRes = crashR.drawable.mozac_lib_crash_notification,
         title = "terms of service title",
         description = "terms of service body",
         primaryButtonLabel = "terms of service primary button text",
