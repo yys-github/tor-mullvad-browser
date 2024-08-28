@@ -50,7 +50,8 @@ ChromeUtils.defineLazyGetter(lazy, "isRunningTests", () => {
 });
 
 const REMOTE_ACTIVITY_DISABLED =
-  Services.env.get("MOZ_REMOTE_SETTINGS_DISABLED") === "1";
+  Services.env.get("MOZ_REMOTE_SETTINGS_DISABLED") === "1" ||
+  AppConstants.BASE_BROWSER_VERSION;
 
 // Overriding the server URL is normally disabled on Beta and Release channels,
 // except under some conditions.
