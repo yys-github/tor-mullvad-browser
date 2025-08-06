@@ -13,8 +13,7 @@ const lazy = XPCOMUtils.declareLazy({
   AppConstants: "resource://gre/modules/AppConstants.sys.mjs",
   ContextualIdentityService:
     "moz-src:///toolkit/components/contextualidentity/ContextualIdentityService.sys.mjs",
-  GenAI: "moz-src:///browser/components/genai/GenAI.sys.mjs",
-  LinkPreview: "moz-src:///browser/components/genai/LinkPreview.sys.mjs",
+  // GenAI.sys.mjs and LinkPreview.sys.mjs are missing. tor-browser#44045.
   ShortcutUtils: "resource://gre/modules/ShortcutUtils.sys.mjs",
   TransientPrefs: "resource:///modules/TransientPrefs.sys.mjs",
 });
@@ -446,21 +445,14 @@ Preferences.addSetting({
 Preferences.addSetting({
   id: "linkPreviewEnabled",
   pref: "browser.ml.linkPreview.enabled",
-  deps: ["aiControlDefault", "aiControlLinkPreviews"],
-  visible: ({ aiControlDefault, aiControlLinkPreviews }) => {
-    return (
-      window.canShowAiFeature(aiControlLinkPreviews, aiControlDefault) &&
-      // @ts-ignore bug 1996860
-      lazy.LinkPreview.canShowPreferences
-    );
-  },
+  visible: () => false, // LinkPreview is missing. tor-browser#44045.
 });
 Preferences.addSetting({
   id: "linkPreviewKeyPoints",
   pref: "browser.ml.linkPreview.optin",
   // LinkPreview.canShowKeyPoints depends on the global genai pref.
   // @ts-ignore bug 1996860
-  visible: () => lazy.LinkPreview.canShowKeyPoints,
+  visible: () => false, // LinkPreview is missing. tor-browser#44045.
 });
 Preferences.addSetting({
   id: "linkPreviewLongPress",
@@ -520,15 +512,13 @@ Preferences.addSetting({
   id: "highlightToSearchAskChatbot",
   pref: "browser.ml.chat.shortcuts",
   deps: ["aiControlDefault", "aiControlSidebarChatbot", "chatbotProvider"],
-  visible: ({ aiControlDefault, aiControlSidebarChatbot }) =>
-    window.canShowAiFeature(aiControlSidebarChatbot, aiControlDefault) &&
-    lazy.GenAI.canOfferChatbot,
+  visible: () => false,
   onUserChange(checked) {
     recordHighlightToSearchToggle("ai", checked);
     onHighlightToSearchActionChange(checked);
   },
   getControlConfig(config, { chatbotProvider }) {
-    const provider = lazy.GenAI.chatProviders.get(chatbotProvider.value)?.name;
+    const provider = lazy.GenAI?.chatProviders.get(chatbotProvider.value)?.name;
     return provider
       ? {
           ...config,

@@ -151,13 +151,13 @@
 #include "mozilla/glean/IpcMetrics.h"
 #include "mozilla/glean/PFOGTransport.h"
 #include "mozilla/hal_sandbox/PHalParent.h"
-#ifndef ANDROID
+#ifndef BASE_BROWSER_VERSION
 #  include "mozilla/hwinference/HWInferenceParent.h"
 #  include "mozilla/hwinference/HWInferenceProcess.h"
 #  ifdef MOZ_WEBSPEECH
 #    include "mozilla/hwinference/PSpeechRecognitionChild.h"
 #  endif
-#endif  // !ANDROID
+#endif  // !BASE_BROWSER_VERSION
 #include "mozilla/intl/L10nRegistry.h"
 #include "mozilla/intl/LocaleService.h"
 #include "mozilla/intl/OSPreferences.h"
@@ -5189,7 +5189,7 @@ mozilla::ipc::IPCResult ContentParent::RecvCreateAudioIPCConnection(
   return IPC_OK();
 }
 
-#ifndef ANDROID
+#ifndef BASE_BROWSER_VERSION
 void ContentParent::EnsureHWInferenceConnection() {
   // Re-acquiring unconditionally: a no-op when the process and its actor are
   // up, and what recovers when either went away under us.
@@ -5236,7 +5236,7 @@ mozilla::ipc::IPCResult ContentParent::RecvReleaseHWInferenceConnection() {
   }
   return IPC_OK();
 }
-#endif  // !ANDROID
+#endif  // !BASE_BROWSER_VERSION
 
 already_AddRefed<extensions::PExtensionsParent>
 ContentParent::AllocPExtensionsParent() {

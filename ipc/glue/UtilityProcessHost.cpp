@@ -192,12 +192,12 @@ void UtilityProcessHost::InitAfterConnect(bool aSucceeded) {
             GetActor()->OtherPid());
         break;
 
-#  ifndef ANDROID
+#  ifndef BASE_BROWSER_VERSION
       case SandboxingKind::HW_INFERENCE:
         policy = SandboxBrokerPolicyFactory::GetHWInferencePolicy(
             GetActor()->OtherPid());
         break;
-#  endif  // !ANDROID
+#  endif  // !BASE_BROWSER_VERSION
 
       default:
         MOZ_ASSERT(false, "Invalid SandboxingKind");
