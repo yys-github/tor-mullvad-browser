@@ -41,9 +41,9 @@ include protocol PURLClassifierLocal;
 include protocol PURLClassifierLocalByName;
 include protocol PVRManager;
 include protocol PRemoteMediaManager;
-#if !defined(ANDROID) && defined(MOZ_WEBSPEECH)
+#if !defined(BASE_BROWSER_VERSION)
 include protocol PSpeechRecognition;
-#endif  // !ANDROID && MOZ_WEBSPEECH
+#endif  // !BASE_BROWSER_VERSION
 include protocol PRemoteWorkerDebuggerManager;
 include protocol PRemoteWorkerService;
 include protocol PProfiler;
@@ -1219,7 +1219,7 @@ parent:
 
     async CreateAudioIPCConnection() returns (FileDescOrError fd);
 
-#ifndef ANDROID
+#ifndef BASE_BROWSER_VERSION
     async AcquireHWInferenceProcess();
 #ifdef MOZ_WEBSPEECH
     async CreateSpeechRecognition(Endpoint<PSpeechRecognitionParent> endpoint);
@@ -1228,7 +1228,7 @@ parent:
     // One call per AcquireHWInferenceProcess. The process is shut down once
     // nothing holds it anymore.
     async ReleaseHWInferenceConnection();
-#endif  // !ANDROID
+#endif  // !BASE_BROWSER_VERSION
 
     sync PURLClassifier(nullable nsIPrincipal principal)
         returns (bool success);

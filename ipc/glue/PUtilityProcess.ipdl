@@ -10,9 +10,9 @@ include protocol PProfiler;
 include protocol PUtilityMediaService;
 include protocol PJSOracle;
 
-#ifndef ANDROID
+#ifndef BASE_BROWSER_VERSION
 include protocol PHWInference;
-#endif  // !ANDROID
+#endif  // !BASE_BROWSER_VERSION
 
 #if defined(XP_WIN)
 include protocol PWindowsUtils;
@@ -147,9 +147,9 @@ child:
   async UnblockUntrustedModulesThread();
 #endif  // defined(XP_WIN)
 
-#ifndef ANDROID
+#ifndef BASE_BROWSER_VERSION
   async PHWInference();
-#endif  // !ANDROID
+#endif  // !BASE_BROWSER_VERSION
 
   /**
    * Notify the child to shutdown. The child will in turn call FinishShutdown

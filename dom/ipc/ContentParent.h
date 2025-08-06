@@ -1114,7 +1114,7 @@ class ContentParent final : public PContentParent,
   mozilla::ipc::IPCResult RecvCreateAudioIPCConnection(
       CreateAudioIPCConnectionResolver&& aResolver);
 
-#ifndef ANDROID
+#ifndef BASE_BROWSER_VERSION
   // Points mHWInferenceKeepAlive at the live HWInference process, launching it
   // if it is gone. Leaves it null once the restart budget is spent.
   void EnsureHWInferenceConnection();
@@ -1127,7 +1127,7 @@ class ContentParent final : public PContentParent,
 #  endif
 
   mozilla::ipc::IPCResult RecvReleaseHWInferenceConnection();
-#endif  // !ANDROID
+#endif  // !BASE_BROWSER_VERSION
 
   already_AddRefed<extensions::PExtensionsParent> AllocPExtensionsParent();
 

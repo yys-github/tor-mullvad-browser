@@ -134,7 +134,7 @@ if CONFIG["MOZ_BUILD_APP"] != "mobile/android":
         "UniFFI.webidl",
     ]
 
-if CONFIG["MOZ_WIDGET_TOOLKIT"] != "android":
+if CONFIG["MOZ_WIDGET_TOOLKIT"] != "android" and not CONFIG["BASE_BROWSER"]:
     WEBIDL_FILES += [
         "TextGenerator.webidl",
     ]
