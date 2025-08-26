@@ -5,17 +5,9 @@
 /* License Illustration */
 
 .license-header {
-  display: flex;
-  align-items: center;
-
-  @media (width > 45em) {
-    background-image: url("chrome://global/skin/illustrations/about-license.svg");
-    background-repeat: no-repeat;
-    background-position: right center;
-    background-size: 180px;
-    min-height: 180px;
-    padding-inline-end: 220px;
-  }
+  /* Adjust the header to remove the background, which is out of place without
+   * the app-license.html content. */
+  align-self: start;
 }
 
 .license-index {
