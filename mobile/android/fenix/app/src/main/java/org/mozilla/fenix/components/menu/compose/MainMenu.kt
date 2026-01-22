@@ -249,17 +249,6 @@ fun MainMenu(
             }
         }
 
-        if (accessPoint == MenuAccessPoint.Home && showBanner) {
-            MenuBanner(
-                onDismiss = {
-                    onBannerDismiss()
-                },
-                onClick = {
-                    onBannerClick()
-                },
-            )
-        }
-
         if (false) {
             MenuGroup {
                 IPProtectionMenuItem(
@@ -319,38 +308,21 @@ fun MainMenu(
         )
 
         MenuGroup {
-            MozillaAccountMenuItem(
-                account = account,
-                accountState = accountState,
-                onClick = onMozillaAccountButtonClick,
-            )
-
             MenuItem(
                 label = stringResource(id = R.string.browser_menu_settings),
                 beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_settings_24),
                 onClick = onSettingsButtonClick,
             )
-        }
-
-        if (showQuitMenu) {
-            QuitMenuGroup(onQuitMenuClick = onQuitMenuClick)
-        }
-    }
-}
-
-@Composable
-private fun QuitMenuGroup(onQuitMenuClick: () -> Unit) {
-    MenuGroup {
-        MenuItem(
-            label =
-                stringResource(
+            MenuItem(
+                label = stringResource(
                     id = R.string.browser_menu_delete_browsing_data_on_quit,
                     stringResource(id = R.string.app_name),
                 ),
-            beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_cross_circle_fill_24),
-            state = MenuItemState.WARNING,
-            onClick = onQuitMenuClick,
-        )
+                beforeIconPainter = painterResource(id = iconsR.drawable.mozac_ic_cross_circle_24),
+                state = MenuItemState.WARNING,
+                onClick = onQuitMenuClick,
+            )
+        }
     }
 }
 
@@ -456,7 +428,7 @@ private fun ToolsAndActionsMenuGroup(
 
         if (!moreMenuExpanded) {
             MoreMenuButtonGroup(
-                isMoreMenuHighlighted = isMoreMenuHighlighted,
+                isMoreMenuHighlighted = false, // This prevents a dot from incorrectly showing e.g. "open in app" is available, even though we disable it.
                 onMoreMenuClick = onMoreMenuClick,
             )
         }
@@ -533,7 +505,7 @@ private fun LibraryMenuGroup(
             this.collectionInfo =
                 CollectionInfo(
                     rowCount = 1,
-                    columnCount = if (showPasswords) 4 else 3,
+                    columnCount = 2,
                 )
         },
         horizontalArrangement = Arrangement.SpaceEvenly,
@@ -541,21 +513,10 @@ private fun LibraryMenuGroup(
     ) {
         LibraryMenuItem(
             modifier = Modifier.weight(1f).fillMaxHeight(),
-            iconRes = iconsR.drawable.mozac_ic_history_24,
-            labelRes = R.string.library_history,
-            shape = leftShape,
-            index = 0,
-            onClick = onHistoryMenuClick,
-        )
-
-        Spacer(Modifier.width(spacerWidth))
-
-        LibraryMenuItem(
-            modifier = Modifier.weight(1f).fillMaxHeight(),
             iconRes = iconsR.drawable.mozac_ic_bookmark_tray_fill_24,
             labelRes = R.string.library_bookmarks,
-            shape = middleShape,
-            index = 1,
+            shape = leftShape,
+            index = 0,
             onClick = onBookmarksMenuClick,
         )
 
@@ -566,23 +527,10 @@ private fun LibraryMenuGroup(
             isHighlighted = isDownloadHighlighted,
             iconRes = iconsR.drawable.mozac_ic_download_24,
             labelRes = R.string.library_downloads,
-            shape = if (showPasswords) middleShape else rightShape,
-            index = 2,
+            shape = rightShape,
+            index = 1,
             onClick = onDownloadsMenuClick,
         )
-
-        if (showPasswords) {
-            Spacer(Modifier.width(spacerWidth))
-
-            LibraryMenuItem(
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-                iconRes = iconsR.drawable.mozac_ic_login_24,
-                labelRes = R.string.browser_menu_passwords,
-                shape = rightShape,
-                index = 3,
-                onClick = onPasswordsMenuClick,
-            )
-        }
     }
 }
 
