@@ -302,14 +302,7 @@ class FenixSearchMiddleware(
 
         store.dispatch(SearchSuggestionsVisibilityUpdated(shouldShowSuggestions))
 
-        val showPrivatePrompt =
-            with(store.state) {
-                !settings.showSearchSuggestionsInPrivateOnboardingFinished &&
-                    browsingModeManager.mode.isPrivate &&
-                    !isSearchSuggestionsFeatureEnabled() &&
-                    query.isNotBlank() &&
-                    !isCurrentUrl(query, currentTabData?.url)
-            }
+        val showPrivatePrompt = false
 
         store.dispatch(SearchFragmentAction.AllowSearchSuggestionsInPrivateModePrompt(showPrivatePrompt))
     }
