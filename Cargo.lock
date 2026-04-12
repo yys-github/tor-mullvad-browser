@@ -3107,6 +3107,8 @@ dependencies = [
  "sitecategories",
  "static_prefs",
  "storage",
+ "tor_provider",
+ "tor_service",
  "trust-anchors",
  "unic-langid",
  "unic-langid-ffi",
@@ -8466,6 +8468,36 @@ version = "0.1.0"
 dependencies = [
  "mozilla-central-workspace-hack",
  "nimbus-fml",
+]
+
+[[package]]
+name = "tor_provider"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "hex",
+ "itoa",
+ "lazy_static",
+ "log",
+ "memchr",
+ "regex",
+ "serde",
+ "thiserror 2.0.12",
+]
+
+[[package]]
+name = "tor_service"
+version = "0.1.0"
+dependencies = [
+ "bytes",
+ "cstr",
+ "log",
+ "moz_task",
+ "nserror",
+ "nsstring",
+ "thin-vec",
+ "tor_provider",
+ "xpcom",
 ]
 
 [[package]]
