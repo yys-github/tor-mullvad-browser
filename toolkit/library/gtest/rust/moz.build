@@ -7,6 +7,9 @@ include("../../rust/gkrust-features.mozbuild")
 if CONFIG["FUZZING_INTERFACES"]:
     gkrust_features += ["gecko-fuzz-targets"]
 
+if CONFIG["TOR_RUST_INTEGRATION"]:
+    gkrust_features += ["tor-service-gtest"]
+
 RustLibrary(
     "gkrust-gtest",
     gkrust_features,
