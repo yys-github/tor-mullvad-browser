@@ -9,3 +9,8 @@ mod arti;
 mod ctor;
 mod plumbing;
 mod service;
+
+#[cfg(feature = "gtest")]
+pub mod gtest {
+    pub use crate::ctor::gtest::*;
+}

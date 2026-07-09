@@ -4,5 +4,11 @@
 
 mod control_port;
 mod control_socket;
+mod transport;
 
 pub(crate) use control_port::ControlPortXpcom;
+
+#[cfg(feature = "gtest")]
+pub mod gtest {
+    pub use super::transport::gtest::*;
+}

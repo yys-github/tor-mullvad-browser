@@ -20,7 +20,6 @@ tor_provider = { path = "../tor_provider" }
 
 bytes = "1.4.0"
 chrono = "0.4"
-cstr = "0.2"
 hex = "0.4.3"
 log = "0.4"
 serde = { version = "1.0", features = ["derive"] }

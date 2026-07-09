@@ -4,3 +4,6 @@
 
 #[macro_use]
 extern crate xpcom;
+
+mod wait_until_connected;
+pub use wait_until_connected::*;
