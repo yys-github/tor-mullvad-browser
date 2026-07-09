@@ -3,26 +3,23 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 use bytes::{Bytes, BytesMut};
-use cstr::cstr;
 use log::warn;
 use moz_task::get_current_thread;
 use nserror::nsresult;
-use nserror::{
-    NS_ERROR_FAILURE, NS_ERROR_INVALID_ARG, NS_ERROR_NOT_AVAILABLE, NS_ERROR_UNEXPECTED, NS_OK,
-};
+use nserror::{NS_ERROR_INVALID_ARG, NS_ERROR_UNEXPECTED, NS_OK};
 use nsstring::nsACString;
 use std::{
     cell::{Cell, RefCell},
     ffi::c_char,
-    ptr::null,
 };
-use thin_vec::ThinVec;
 use tor_provider::ctor::{ControlSocket, ControlSocketError};
 use xpcom::interfaces::{
     nsIAsyncInputStream, nsIAsyncOutputStream, nsIEventTarget, nsIFile, nsIInputStreamCallback,
-    nsIOutputStreamCallback, nsISocketTransport, nsISocketTransportService, nsITransport,
+    nsIOutputStreamCallback, nsISocketTransport,
 };
-use xpcom::{get_service, getter_addrefs, RefPtr, XpCom};
+use xpcom::RefPtr;
+
+use super::transport::Transport;
 
 /// The control socket inner implementation.
 /// It uses more of an XPCOM-style for the code.
@@ -35,56 +32,25 @@ pub(super) struct ControlSocketXpcom {
 
 impl ControlSocketXpcom {
     pub(super) fn new_ipc(socket: &nsIFile) -> Result<Self, nsresult> {
-        let sts = get_service::<nsISocketTransportService>(cstr!(
-            "@mozilla.org/network/socket-transport-service;1"
-        ))
-        .ok_or(NS_ERROR_NOT_AVAILABLE)?;
-        // Safety: call to an XPCOM method available to Rust bindings.
-        let transport = getter_addrefs(|p| unsafe { sts.CreateUnixDomainTransport(socket, p) })?;
-        Self::new(transport)
+        Transport::ipc(socket).map(Self::new)
     }
 
     pub(super) fn new_tcp(host: &nsACString, port: i32) -> Result<Self, nsresult> {
-        let sts = get_service::<nsISocketTransportService>(cstr!(
-            "@mozilla.org/network/socket-transport-service;1"
-        ))
-        .ok_or(NS_ERROR_NOT_AVAILABLE)?;
-        // Empty array: default socket type (TCP).
-        // There is no way to be explicit about TCP.
-        let types = ThinVec::new();
-        // Safety: call to an XPCOM method available to Rust bindings.
-        let transport = getter_addrefs(|p| unsafe {
-            sts.CreateTransport(&types, host, port, null(), null(), p)
-        })?;
-        Self::new(transport)
+        Transport::tcp(host, port).map(Self::new)
     }
 
-    fn new(transport: RefPtr<nsISocketTransport>) -> Result<Self, nsresult> {
-        // TODO: Maybe set the event sink to tell when we connect in an async
-        // way.
-
-        // Safety: call to an XPCOM method available to Rust bindings.
-        // Notice that when in non-blocking mode, streams must support async
-        // interfaces (as per nsITransport's documentation).
-        let input_stream = getter_addrefs(|p| unsafe {
-            transport.OpenInputStream(nsITransport::OPEN_UNBUFFERED, 0, 0, p)
-        })?
-        .query_interface::<nsIAsyncInputStream>()
-        .ok_or(NS_ERROR_FAILURE)?;
-
-        // Safety: call to an XPCOM method available to Rust bindings.
-        let output_stream = getter_addrefs(|p| unsafe {
-            transport.OpenOutputStream(nsITransport::OPEN_UNBUFFERED, 0, 0, p)
-        })?
-        .query_interface::<nsIAsyncOutputStream>()
-        .ok_or(NS_ERROR_FAILURE)?;
-
-        Ok(Self {
+    pub(super) fn new(transport: Transport) -> Self {
+        let Transport {
+            transport,
+            input_stream,
+            output_stream,
+        } = transport;
+        Self {
             transport,
             input_stream,
             output_stream,
             closed: Cell::new(false),
-        })
+        }
     }
 
     /// Map nsresults to the bridge type we use to avoid linking to XPCOM.
