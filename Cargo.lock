@@ -3000,6 +3000,7 @@ dependencies = [
  "mp4parse-gtest",
  "nsstring-gtest",
  "swgl",
+ "tor-service-gtest",
  "xpcom-gtest",
 ]
 
@@ -8469,6 +8470,16 @@ version = "0.1.0"
 dependencies = [
  "mozilla-central-workspace-hack",
  "nimbus-fml",
+]
+
+[[package]]
+name = "tor-service-gtest"
+version = "0.1.0"
+dependencies = [
+ "nserror",
+ "nsstring",
+ "tor_service",
+ "xpcom",
 ]
 
 [[package]]
