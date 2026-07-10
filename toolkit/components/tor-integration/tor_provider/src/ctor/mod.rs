@@ -7,7 +7,9 @@ mod control_port;
 mod controller;
 mod process;
 mod reply_parser;
+mod settings;
 
 pub use control_port::{ControlPort, ControlSocket, ControlSocketError};
 pub use controller::*;
 pub use reply_parser::{ReplyDispatcher, ReplyError};
+pub use settings::*;
