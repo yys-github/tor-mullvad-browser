@@ -8464,6 +8464,7 @@ dependencies = [
  "sha1",
  "sha3",
  "smallvec",
+ "tempfile",
  "thiserror 2.0.12",
  "tinystr",
 ]
