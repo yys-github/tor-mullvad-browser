@@ -5,6 +5,7 @@
 
 mod control_port;
 mod controller;
+mod process;
 mod reply_parser;
 
 pub use control_port::{ControlPort, ControlSocket, ControlSocketError};
