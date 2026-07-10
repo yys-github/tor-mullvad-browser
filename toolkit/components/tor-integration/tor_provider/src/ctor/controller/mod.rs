@@ -13,4 +13,5 @@ mod types;
 pub use controller::*;
 pub use error::*;
 pub use notification::NotificationListener;
+pub(crate) use parsers::tor_escape_into;
 pub use types::*;
