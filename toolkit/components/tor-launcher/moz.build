@@ -1,3 +1,6 @@
+XPIDL_MODULE = "torlauncher"
+XPIDL_SOURCES += ["tor-launcher.idl"]
+
 EXTRA_JS_MODULES += [
     "TorDomainIsolator.sys.mjs",
 ]
