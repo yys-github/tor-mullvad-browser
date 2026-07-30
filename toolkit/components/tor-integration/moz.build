@@ -14,4 +14,8 @@ TEST_DIRS += ["test/gtest"]
 
 XPCSHELL_TESTS_MANIFESTS += ["test/xpcshell/xpcshell.toml"]
 
-MOZ_SRC_FILES += ["OxidationAdapters.sys.mjs", "OxidizedControlPort.sys.mjs"]
+MOZ_SRC_FILES += [
+    "OxidationAdapters.sys.mjs",
+    "OxidizedControlPort.sys.mjs",
+    "OxidizedTorProvider.sys.mjs",
+]
