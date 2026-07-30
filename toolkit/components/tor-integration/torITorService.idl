@@ -4,6 +4,7 @@
 
 #include "nsISupports.idl"
 #include "nsIFile.idl"
+interface nsIRunnable;
 
 [scriptable, uuid(8d817c29-e35c-4a4b-ad29-fb24b83ea8cd)]
 interface torITorReplyCallback : nsISupports {
@@ -50,9 +51,104 @@ interface torITorControlPort : nsISupports {
   void close();
 };
 
+/**
+ * An interface to send the proxy settings to a provider.
+ */
+[scriptable, uuid(07db8e9c-27c0-4457-8097-f0a436d2607c)]
+interface torITorProxySettings : nsISupports {
+  const unsigned short DIRECT = 0;
+  const unsigned short SOCKS4 = 1;
+  const unsigned short SOCKS5 = 2;
+  const unsigned short HTTPS = 3;
+
+  readonly attribute unsigned short type;
+  readonly attribute ACString host;
+  readonly attribute unsigned short port;
+  readonly attribute ACString username;
+  readonly attribute ACString password;
+};
+
+/**
+ * An XPCOM interface equivalent to TorProviderBase.
+ *
+ * This class allows providers to be implemented in Rust (or any other language
+ * that allows to implement XPCOM interfaces).
+ * All provider methods are expected to be async, but Rust does not support
+ * promises. Therefore, every method takes a torITorReplyCallback instead.
+ * The methods will not return any data (they will pass an empty string to
+ * onReply) unless documented. In that case, the argument will be a valid JSON
+ * string.
+ * Error messages are not machine-parseable.
+ *
+ * Providers also use the observer service for logs, the bootstrap status, for
+ * the data for the circuit display, and to notify a bridge change.
+ *
+ * This interface should not be used directly.
+ * Instead, it should use the OxidizedTorProvider JavaScript class, that
+ * converts callbacks to promises, as well as arguments and returned values to
+ * types as documented in TorProvider.
+ */
+[scriptable, uuid(c01293cc-6eb8-4dcc-b45a-020b7ccf9563)]
+interface torITorProvider : nsISupports {
+  void close();
+  void setCloseHandler(in nsIRunnable handler);
+
+  /**
+   * Ask the provider to apply some bridge settings.
+   * If lines is an empty array, bridges will be disabled.
+   */
+  void writeBridgeSettings(in Array<ACString> lines,
+      in torITorReplyCallback callback);
+  void writeProxySettings(in torITorProxySettings settings,
+      in torITorReplyCallback callback);
+  /**
+   * Tell the provider that only some ports are reachable.
+   * If the array is empty, all ports will be considered reachable.
+   */
+  void writeFirewallSettings(in Array<unsigned short> ports,
+      in torITorReplyCallback callback);
+  void flushSettings(in torITorReplyCallback callback);
+  void connect(in torITorReplyCallback callback);
+  void stopBootstrap(in torITorReplyCallback callback);
+  void newnym(in torITorReplyCallback callback);
+  /**
+   * Return the available pluggable transports.
+   * It returns a JSON array of objects that can be converted to PTInfo with
+   * OxidationAdapters.convertPluggableTransports.
+   */
+  void getPluggableTransports(in torITorReplyCallback callback);
+  void onionAuthAdd(
+      in ACString address,
+      in ACString b64PrivateKey,
+      in boolean isPermanent,
+      in torITorReplyCallback callback
+    );
+  void onionAuthRemove(in ACString address, in torITorReplyCallback callback);
+  /**
+   * Return the private keys for authenticated Onion services.
+   * It returns a JSON array of objects that can be converted to
+   * OnionAuthKeyInfo with OxidationAdapters.convertOnionKeys.
+   */
+  void onionAuthViewKeys(in torITorReplyCallback callback);
+  /**
+   * The bridge currently in use.
+   * TODO: The format for this string has not been decided yet, and we might
+   * even define an XPCOM interface for it.
+   */
+  readonly attribute ACString currentBridge;
+};
+
+[scriptable, uuid(362cf37a-ba6c-4cff-b654-5ffaeb4d4a0c)]
+interface torITorProviderInitializationCallback : nsISupports {
+  void onSuccess(in torITorProvider provider);
+  void onError(in ACString message);
+};
+
 [builtinclass, scriptable, uuid(2537313c-e120-408c-a2f6-86e6e1bdf899)]
 interface torITorService : nsISupports {
   // For development purposes...
   torITorControlPort createControlPort(in ACString host, in long port);
   torITorControlPort createControlPortIPC(in nsIFile socket);
+
+  void createProvider(in torITorProviderInitializationCallback callback);
 };

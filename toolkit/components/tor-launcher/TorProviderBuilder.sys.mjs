@@ -4,6 +4,8 @@
 
 const lazy = {};
 ChromeUtils.defineESModuleGetters(lazy, {
+  OxidizedCtorProvider:
+    "moz-src:///toolkit/components/tor-integration/OxidizedTorProvider.sys.mjs",
   TorProvider: "moz-src:///toolkit/components/tor-launcher/TorProvider.sys.mjs",
   TorProviderMock:
     "moz-src:///toolkit/components/tor-launcher/TorProviderMock.sys.mjs",
@@ -77,6 +79,7 @@ export const TorProviders = Object.freeze({
   mock: "mock",
   none: "none",
   tor: "tor",
+  oxidizedctor: "oxidizedctor",
 });
 
 /**
@@ -235,6 +238,9 @@ export class TorProviderBuilder {
         break;
       case TorProviders.tor:
         providerClass = lazy.TorProvider;
+        break;
+      case TorProviders.oxidizedctor:
+        providerClass = lazy.OxidizedCtorProvider;
         break;
       case TorProviders.none:
         providerClass = lazy.TorProviderNone;
