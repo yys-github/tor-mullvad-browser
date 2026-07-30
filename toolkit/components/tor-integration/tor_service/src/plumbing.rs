@@ -2,11 +2,18 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-use nsstring::nsCString;
+use bytes::Bytes;
+use chrono::Utc;
+use nserror::{nsresult, NS_OK};
+use nsstring::{nsACString, nsCString};
 use serde::Serialize;
 use std::net::SocketAddr;
 use tor_provider::ctor::*;
 use xpcom::{interfaces::torITorReplyCallback, RefPtr};
+
+// These are used in implement() below, so they are actually used.
+#[allow(unused)]
+use xpcom::interfaces::{torITorBootstrapStatus, torITorLogEntry};
 
 fn call_xpcom_callback<T>(res: Result<T, ControllerError>, callback: RefPtr<torITorReplyCallback>)
 where
@@ -179,5 +186,91 @@ impl From<&PluggableTransport> for ExpandedPluggableTransport {
                 ExpandedPluggableTransport::new_socks(&value.transports, "socks5", addr)
             }
         }
+    }
+}
+
+#[xpcom(implement(torITorLogEntry), atomic)]
+pub(crate) struct LogEntry {
+    severity: nsCString,
+    message: nsCString,
+    timestamp: nsCString,
+}
+
+impl LogEntry {
+    pub fn new(severity: String, message: Bytes) -> RefPtr<Self> {
+        let timestamp = Utc::now().format("%Y-%m-%d %H:%M:%S%.3f UTC").to_string();
+        Self::allocate(InitLogEntry {
+            severity: nsCString::from(severity),
+            message: nsCString::from(message.as_ref()),
+            timestamp: nsCString::from(timestamp),
+        })
+    }
+
+    xpcom_method!(get_severity => GetSeverity() -> nsACString);
+    fn get_severity(&self) -> Result<nsCString, nsresult> {
+        Ok(self.severity.clone())
+    }
+
+    xpcom_method!(get_message => GetMessage() -> nsACString);
+    fn get_message(&self) -> Result<nsCString, nsresult> {
+        Ok(self.message.clone())
+    }
+
+    xpcom_method!(get_timestamp => GetTimestamp() -> nsACString);
+    fn get_timestamp(&self) -> Result<nsCString, nsresult> {
+        Ok(self.timestamp.clone())
+    }
+}
+
+#[xpcom(implement(torITorBootstrapStatus), atomic)]
+pub(crate) struct BootstrapStatusXpcom {
+    progress: u8,
+    severity: nsCString,
+    tag: nsCString,
+    summary: nsCString,
+    reason: nsCString,
+    should_warn: bool,
+}
+
+impl BootstrapStatusXpcom {
+    pub fn new(status: &BootstrapStatus) -> RefPtr<Self> {
+        Self::allocate(InitBootstrapStatusXpcom {
+            progress: status.progress,
+            severity: nsCString::from(status.severity.to_string()),
+            tag: nsCString::from(status.tag.clone()),
+            summary: nsCString::from(status.summary.clone()),
+            reason: nsCString::from(status.reason.clone().unwrap_or_default()),
+            should_warn: status.should_warn,
+        })
+    }
+
+    xpcom_method!(get_progress => GetProgress() -> u8);
+    fn get_progress(&self) -> Result<u8, nsresult> {
+        Ok(self.progress)
+    }
+
+    xpcom_method!(get_severity => GetSeverity() -> nsACString);
+    fn get_severity(&self) -> Result<nsCString, nsresult> {
+        Ok(self.severity.clone())
+    }
+
+    xpcom_method!(get_tag => GetTag() -> nsACString);
+    fn get_tag(&self) -> Result<nsCString, nsresult> {
+        Ok(self.tag.clone())
+    }
+
+    xpcom_method!(get_summary => GetSummary() -> nsACString);
+    fn get_summary(&self) -> Result<nsCString, nsresult> {
+        Ok(self.summary.clone())
+    }
+
+    xpcom_method!(get_reason => GetReason() -> nsACString);
+    fn get_reason(&self) -> Result<nsCString, nsresult> {
+        Ok(self.reason.clone())
+    }
+
+    xpcom_method!(get_should_warn => GetShouldWarn() -> bool);
+    fn get_should_warn(&self) -> Result<bool, nsresult> {
+        Ok(self.should_warn)
     }
 }

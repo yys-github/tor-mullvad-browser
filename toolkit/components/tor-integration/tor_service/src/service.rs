@@ -2,9 +2,9 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-use nserror::{nsresult, NS_ERROR_NULL_POINTER, NS_OK};
+use nserror::{nsresult, NS_ERROR_NOT_IMPLEMENTED, NS_ERROR_NULL_POINTER, NS_OK};
 use nsstring::nsACString;
-use xpcom::interfaces::{nsIFile, torITorControlPort};
+use xpcom::interfaces::{nsIFile, torITorControlPort, torITorProviderInitializationCallback};
 use xpcom::RefPtr;
 
 use super::control_port::ControlPortXpcom;
@@ -48,6 +48,14 @@ impl TorService {
         let cp = RefPtr::new(ControlPortXpcom::new_ipc(socket)?.coerce::<torITorControlPort>());
         cp.forget(unsafe { &mut *out });
         Ok(())
+    }
+
+    xpcom_method!(create_provider => CreateProvider(callback: *const torITorProviderInitializationCallback));
+    fn create_provider(
+        &self,
+        _callback: &torITorProviderInitializationCallback,
+    ) -> Result<(), nsresult> {
+        Err(NS_ERROR_NOT_IMPLEMENTED)
     }
 }
 
