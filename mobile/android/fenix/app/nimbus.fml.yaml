@@ -1101,7 +1101,7 @@ features:
       enabled:
         description: If true, IP Protection feature is enabled.
         type: Boolean
-        default: true
+        default: false
       show-beta-badge:
         description: If true, a BETA badge is shown next to the IP Protection entry in the settings list.
         type: Boolean
@@ -1139,7 +1139,7 @@ features:
     defaults:
       - channel: developer
         value:
-          allowed-regions: ["XX"]
+          enabled: false
 
   show-more-shortcuts:
     description: Feature to show expand/collapse buttons for shortcuts on the homepage.
