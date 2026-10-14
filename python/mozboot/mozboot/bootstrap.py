@@ -49,10 +49,6 @@ Base Browser for Android frontends, or the GeckoView Java API. They are unsuitab
 for those working on C++ code. For more information see:
 https://firefox-source-docs.mozilla.org/contributing/build/artifact_builds.html.
 
-# Note to Base Browser developers
-
-This is still highly experimental. Expect bugs!
-
 Please choose the version of Base Browser you want to build (see note above):
 %s
 Your choice: """
