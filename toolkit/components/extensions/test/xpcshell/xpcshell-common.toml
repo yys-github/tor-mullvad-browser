@@ -840,6 +840,15 @@ skip-if = [
 
 ["test_ext_webRequest_filter_urls.js"]
 
+["test_ext_webRequest_firstPartyDomain.js"]
+# Tor Browser proxies every request, including localhost, through tor, and
+# upgrades http to https.
+prefs = [
+  "network.proxy.type=0",
+  "dom.security.https_only_mode=false",
+  "privacy.firstparty.isolate=true",
+]
+
 ["test_ext_webRequest_from_extension_page.js"]
 
 ["test_ext_webRequest_host.js"]

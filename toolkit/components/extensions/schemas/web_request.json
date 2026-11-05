@@ -544,6 +544,11 @@
                 "optional": true,
                 "description": "The cookie store ID of the contextual identity."
               },
+              "firstPartyDomain": {
+                "type": "string",
+                "optional": true,
+                "description": "The first-party domain of the request."
+              },
               "originUrl": {
                 "type": "string",
                 "optional": true,
@@ -674,6 +679,11 @@
                 "optional": true,
                 "description": "The cookie store ID of the contextual identity."
               },
+              "firstPartyDomain": {
+                "type": "string",
+                "optional": true,
+                "description": "The first-party domain of the request."
+              },
               "originUrl": {
                 "type": "string",
                 "optional": true,
@@ -781,6 +791,11 @@
                 "optional": true,
                 "description": "The cookie store ID of the contextual identity."
               },
+              "firstPartyDomain": {
+                "type": "string",
+                "optional": true,
+                "description": "The first-party domain of the request."
+              },
               "originUrl": {
                 "type": "string",
                 "optional": true,
@@ -882,6 +897,11 @@
                 "type": "string",
                 "optional": true,
                 "description": "The cookie store ID of the contextual identity."
+              },
+              "firstPartyDomain": {
+                "type": "string",
+                "optional": true,
+                "description": "The first-party domain of the request."
               },
               "originUrl": {
                 "type": "string",
@@ -997,6 +1017,11 @@
                 "type": "string",
                 "optional": true,
                 "description": "The cookie store ID of the contextual identity."
+              },
+              "firstPartyDomain": {
+                "type": "string",
+                "optional": true,
+                "description": "The first-party domain of the request."
               },
               "originUrl": {
                 "type": "string",
@@ -1141,6 +1166,11 @@
                 "optional": true,
                 "description": "The cookie store ID of the contextual identity."
               },
+              "firstPartyDomain": {
+                "type": "string",
+                "optional": true,
+                "description": "The first-party domain of the request."
+              },
               "originUrl": {
                 "type": "string",
                 "optional": true,
@@ -1259,6 +1289,11 @@
                 "type": "string",
                 "optional": true,
                 "description": "The cookie store ID of the contextual identity."
+              },
+              "firstPartyDomain": {
+                "type": "string",
+                "optional": true,
+                "description": "The first-party domain of the request."
               },
               "originUrl": {
                 "type": "string",
@@ -1382,6 +1417,11 @@
                 "type": "string",
                 "optional": true,
                 "description": "The cookie store ID of the contextual identity."
+              },
+              "firstPartyDomain": {
+                "type": "string",
+                "optional": true,
+                "description": "The first-party domain of the request."
               },
               "originUrl": {
                 "type": "string",
@@ -1508,6 +1548,11 @@
                 "type": "string",
                 "optional": true,
                 "description": "The cookie store ID of the contextual identity."
+              },
+              "firstPartyDomain": {
+                "type": "string",
+                "optional": true,
+                "description": "The first-party domain of the request."
               },
               "originUrl": {
                 "type": "string",

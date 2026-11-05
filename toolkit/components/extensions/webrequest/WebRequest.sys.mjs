@@ -358,6 +358,7 @@ function serializeRequestData(eventName) {
     incognito: this.incognito,
     thirdParty: this.thirdParty,
     cookieStoreId: this.cookieStoreId,
+    firstPartyDomain: this.firstPartyDomain,
     urgentSend: this.urgentSend,
   };
 
@@ -775,6 +776,7 @@ HttpObserverManager = {
       fromCache: channel.fromCache,
       incognito: originAttributes?.privateBrowsingId > 0,
       thirdParty: channel.thirdParty,
+      firstPartyDomain: originAttributes?.firstPartyDomain,
 
       originUrl: channel.originURL || undefined,
       documentUrl: channel.documentURL || undefined,
