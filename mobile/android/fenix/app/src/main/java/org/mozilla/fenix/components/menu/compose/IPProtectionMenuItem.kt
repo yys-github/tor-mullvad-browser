@@ -59,6 +59,7 @@ internal fun IPProtectionMenuItem(
     onToggle: () -> Unit,
     onNavigate: () -> Unit,
 ) {
+    return
     val statusDescription = badgeText(state.status)
     val role =
         if (state.status == IPProtectionStatus.AuthRequired || state.status == IPProtectionStatus.AwaitingService) {
