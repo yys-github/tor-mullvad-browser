@@ -398,6 +398,13 @@ class TrustPanelFragment : BottomSheetDialogFragment() {
                                         "selectedTab was null, tab and tor circuit not refreshed",
                                     )
                                 },
+                                onConnectionSettingsClick = {
+                                    findNavController().navigate(
+                                        TrustPanelFragmentDirections.actionTrustPanelToSettings(
+                                            requireContext().getString(R.string.pref_key_connection)
+                                        ),
+                                    )
+                                },
                             )
                         }
 

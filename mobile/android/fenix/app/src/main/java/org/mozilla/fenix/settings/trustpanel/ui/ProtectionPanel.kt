@@ -90,6 +90,7 @@ internal fun ProtectionPanel(
     onIPProtectionNavigate: () -> Unit,
     circuitsInfo: Circuits?,
     onNewCircuitClick: () -> Unit,
+    onConnectionSettingsClick: () -> Unit,
 ) {
     val isSiteProtectionEnabled = isTrackingProtectionEnabled && isGlobalTrackingProtectionEnabled
     MenuScaffold(
@@ -107,13 +108,6 @@ internal fun ProtectionPanel(
             isGlobalTrackingProtectionEnabled = isGlobalTrackingProtectionEnabled,
             numberOfTrackersBlocked = numberOfTrackersBlocked,
             onTrackerBlockedMenuClick = onTrackerBlockedMenuClick,
-        )
-
-        TrackingProtectionMenuGroup(
-            isLocalPdf = isLocalPdf,
-            isGlobalTrackingProtectionEnabled = isGlobalTrackingProtectionEnabled,
-            isSiteProtectionEnabled = isSiteProtectionEnabled,
-            onTrackingProtectionToggleClick = onTrackingProtectionToggleClick,
         )
 
         IPProtectionMenuGroup(
@@ -139,7 +133,15 @@ internal fun ProtectionPanel(
             )
         }
 
-        if (!isLocalPdf && !isPrivate) {
+        MenuGroup {
+            MenuItem(
+                label = stringResource(R.string.protection_panel_tor_connection_settings_title),
+                onClick = onConnectionSettingsClick,
+                beforeIconPainter = painterResource(mozilla.components.ui.icons.R.drawable.mozac_ic_settings_24)
+            )
+        }
+
+        if (!isLocalPdf) {
             MenuGroup {
                 MenuItem(
                     label = stringResource(id = R.string.clear_site_data),
@@ -156,20 +158,6 @@ internal fun ProtectionPanel(
                 onToggleablePermissionClick = onToggleablePermissionClick,
             )
         }
-
-        LinkText(
-            text = stringResource(id = R.string.protection_panel_privacy_and_security_settings_2),
-            linkTextStates =
-                listOf(
-                    LinkTextState(
-                        text = stringResource(id = R.string.protection_panel_privacy_and_security_settings_2),
-                        url = "",
-                        onClick = { onPrivacySecuritySettingsClick() },
-                    )
-                ),
-            linkTextColor = MaterialTheme.colorScheme.tertiary,
-            linkTextDecoration = TextDecoration.Underline,
-        )
     }
 }
 
@@ -501,6 +489,7 @@ private fun ProtectionPanelPreview(
                 onIPProtectionNavigate = {},
                 circuitsInfo = Circuits(JSONArray("[]")),
                 onNewCircuitClick = {},
+                onConnectionSettingsClick = {},
             )
         }
     }
