@@ -7,7 +7,7 @@ use nsstring::nsACString;
 use xpcom::interfaces::{nsIFile, torITorControlPort, torITorProviderInitializationCallback};
 use xpcom::RefPtr;
 
-use crate::ctor::ControlPortXpcom;
+use crate::{arti::create_arti_provider, ctor::ControlPortXpcom};
 
 // Actually used, but the compiler does not detect it.
 #[allow(unused)]
@@ -56,6 +56,14 @@ impl TorService {
         _callback: &torITorProviderInitializationCallback,
     ) -> Result<(), nsresult> {
         Err(NS_ERROR_NOT_IMPLEMENTED)
+    }
+
+    xpcom_method!(create_arti_provider => CreateArtiProvider(callback: *const torITorProviderInitializationCallback));
+    fn create_arti_provider(
+        &self,
+        callback: &torITorProviderInitializationCallback,
+    ) -> Result<(), nsresult> {
+        create_arti_provider(callback)
     }
 }
 

@@ -209,3 +209,19 @@ export class OxidizedCtorProvider extends OxidizedTorProvider {
     Services.tor.createCtorProvider(callback);
   }
 }
+
+/**
+ * An Arti TorProvider.
+ */
+export class ArtiProvider extends OxidizedTorProvider {
+  constructor() {
+    super();
+    if (!Services.tor) {
+      throw new Error("The Tor service is not available!");
+    }
+  }
+
+  async _makeNative(callback) {
+    Services.tor.createArtiProvider(callback);
+  }
+}
