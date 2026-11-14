@@ -5,6 +5,7 @@
 #[macro_use]
 extern crate xpcom;
 
+mod arti;
 mod ctor;
 mod plumbing;
 mod service;
