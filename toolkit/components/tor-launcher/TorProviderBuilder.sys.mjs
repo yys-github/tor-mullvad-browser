@@ -396,7 +396,9 @@ export class TorProviderBuilder {
     this.#checkActive();
     try {
       await this.#providerData.initPromise;
-    } catch {}
+    } catch (e) {
+      lazy.logger.error("The provider failed to initialize", e);
+    }
   }
 
   /**
