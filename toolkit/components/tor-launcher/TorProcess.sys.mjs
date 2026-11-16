@@ -26,6 +26,24 @@ const logger = console.createInstance({
 });
 
 /**
+ * Format host and port to pass them as a command line argument to tor.
+ *
+ * @param {string} host - The hostname. If it looks like an IPv6 (it contains
+ * `:`), it will be wrapped between `[` and `]`
+ * @param {number} port - The port
+ * @returns {string} The properly formatted host and port combination
+ */
+function formatTorHostPort(host, port) {
+  if (!host) {
+    return String(port);
+  }
+  if (host.includes(":") && !host.startsWith("[")) {
+    return `[${host}]:${port}`;
+  }
+  return `${host}:${port}`;
+}
+
+/**
  * This class can be used to start a tor daemon instance and receive
  * notifications when it exits.
  * It will automatically convert the settings objects into the appropriate
@@ -316,9 +334,10 @@ export class TorProcess {
     if (this.#controlSettings.ipcFile) {
       controlPortArg = this.#controlSettings.ipcFile;
     } else if (this.#controlSettings.port) {
-      controlPortArg = this.#controlSettings.host
-        ? `${this.#controlSettings.host}:${this.#controlSettings.port}`
-        : this.#controlSettings.port.toString();
+      controlPortArg = formatTorHostPort(
+        this.#controlSettings.host,
+        this.#controlSettings.port
+      );
     }
     if (controlPortArg) {
       this.#args.push("+__ControlPort", controlPortArg);
@@ -347,9 +366,10 @@ export class TorProcess {
     if (this.#socksSettings.ipcFile) {
       socksPortArg = this.#socksSettings.ipcFile;
     } else if (this.#socksSettings.port > 0) {
-      socksPortArg = this.#socksSettings.host
-        ? `${this.#socksSettings.host}:${this.#socksSettings.port}`
-        : this.#socksSettings.port.toString();
+      socksPortArg = formatTorHostPort(
+        this.#socksSettings.host,
+        this.#socksSettings.port
+      );
     } else {
       socksPortArg = "auto";
     }
