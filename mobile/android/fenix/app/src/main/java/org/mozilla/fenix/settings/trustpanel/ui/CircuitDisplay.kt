@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,7 +47,6 @@ import mozilla.components.compose.base.theme.Theme
 import mozilla.components.support.ktx.kotlin.isOnionUrl
 import mozilla.components.ui.colors.NovaColors
 import mozilla.components.ui.colors.PhotonColors
-import org.json.JSONArray
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.menu.compose.MenuGroup
 import org.mozilla.fenix.theme.FirefoxTheme
@@ -64,11 +64,11 @@ fun CircuitDisplay(
         ) {
             Row(Modifier.fillMaxWidth()) {
                 Column(
-                    modifier = modifier.padding(top = 12.dp, start = 16.dp, end = 16.dp, bottom = 8.dp),
+                    modifier = Modifier.padding(top = 12.dp, start = 16.dp, end = 16.dp, bottom = 8.dp),
                 ) {
                     Row {
                         Text(
-                            stringResource(R.string.tor_circuit_for_this_site),
+                            stringResource(R.string.tor_circuit_display_title),
                             style =
                                 TextStyle(
                                     fontSize = 16.sp,
@@ -91,7 +91,7 @@ fun CircuitDisplay(
                     Spacer(Modifier.size(4.dp))
                     Text(
                         stringResource(
-                            R.string.if_the_site_loads_too_slowly_or_does_not_load_at_all_try_requesting_a_new_circuit,
+                            R.string.tor_circuit_display_description,
                         ),
                         style =
                             TextStyle(
@@ -104,7 +104,7 @@ fun CircuitDisplay(
                     )
                 }
                 IconButton(
-                    onClick = {},
+                    onClick = { /* TODO add in circuit display part 2 tb#44637 */ },
                     contentDescription = null,
                 ) {
                     Image(
@@ -387,7 +387,10 @@ fun resolveIcon(relay: Relay?): CircuitIcon {
         ) // Used for first and last nodes. ("This browser" and the website, not the entry and exit nodes)
     }
     if (relay.isBridge) {
-        return CircuitIcon(painterResource(R.drawable.bridge_acorn), description = stringResource(R.string.bridge_icon_a11y))
+        return CircuitIcon(
+            painterResource(R.drawable.bridge_acorn),
+            description = stringResource(R.string.bridge_icon_a11y),
+        )
     }
 
     return when (relay.regionCode) {
@@ -417,6 +420,7 @@ private fun CircuitNode(
         PainterLine(resolveIcon(relayInfo?.first), firstNode = firstNode, lastNode = lastNode)
         Spacer(Modifier.size(4.dp))
         relayInfo?.second?.let {
+            if (relayInfo.first != relayInfo.second)
             PainterLine(resolveIcon(relayInfo.second), firstNode = firstNode, lastNode = lastNode)
         }
 
@@ -444,7 +448,7 @@ private fun CircuitNode(
                         overflow = TextOverflow.MiddleEllipsis,
                     )
                 }
-                if (relayInfo?.second != null && relayInfo.second?.regionCode.isNullOrBlank()) {
+                if (relayInfo?.second != null && relayInfo.second?.regionCode.isNullOrBlank() && relayInfo.first != relayInfo.second) {
                     Spacer(Modifier.size(6.dp))
                     Text(
                         text = relayInfo.second!!.ipAddresses.toString(),
@@ -500,18 +504,13 @@ private fun PainterLine(
 @Preview
 @Composable
 fun CircuitDisplayPreview(
-    circuitsInfo: Circuits? =
-        Circuits(
-            JSONArray(
-                "[[{\"fingerprint\":\"1499D3B81B967C47F18AAC9C1C59576E8CF4F01D\",\"ipAddrs\":[\"87.106.135.148\",\"2a01:239:319:100::1\"],\"isBridge\":false,\"bridgeType\":\"\",\"regionCode\":\"\"},{\"fingerprint\":\"CEB8E1650F4DC408F8178EAE4D0D0238BC4CCE43\",\"ipAddrs\":[\"188.165.0.43\"],\"isBridge\":false,\"bridgeType\":\"\",\"regionCode\":\"\"},{\"fingerprint\":\"76F8A367B368ACE147A81E5F976A29647F1CA6BF\",\"ipAddrs\":[\"192.42.116.44\",\"2001:67c:e60:c0c:192:42:116:44\"],\"isBridge\":false,\"bridgeType\":\"\",\"regionCode\":\"\"}],[{\"fingerprint\":\"C3F7F3E1E32A64B22B2F0734E7C7A312F993D102\",\"ipAddrs\":[\"65.108.72.156\",\"2a01:4f9:6b:48a3::1\"],\"isBridge\":false,\"bridgeType\":\"\",\"regionCode\":\"\"},{\"fingerprint\":\"BCB41A4BAE884CF70CD3117CBC824A8AA6B23019\",\"ipAddrs\":[\"79.117.124.115\"],\"isBridge\":false,\"bridgeType\":\"\",\"regionCode\":\"\"},{\"fingerprint\":\"76F8A367B368ACE147A81E5F976A29647F1CA6BF\",\"ipAddrs\":[\"192.42.116.44\",\"2001:67c:e60:c0c:192:42:116:44\"],\"isBridge\":false,\"bridgeType\":\"\",\"regionCode\":\"\"}]]",
-            ), // TODO all the different variations of the circuit display to show in the preview
-        ),
+    @PreviewParameter(CircuitDisplayPreviewParameter::class) circuitsInfo: Pair<Circuits, String>,
 ) {
     FirefoxTheme(theme = Theme.Private) {
         CircuitDisplay(
             modifier = Modifier.background(color = MaterialTheme.colorScheme.surfaceBright),
-            circuitsInfo = circuitsInfo,
-            websiteUrl = "http://startpagel6srwcjlue4zgq3zevrujfaow726kjytqbbjyrswwmjzcqd.onion/sp/search?q=asdf",
+            circuitsInfo = circuitsInfo.first,
+            websiteUrl = circuitsInfo.second,
             onNewCircuitClick = {},
         )
     }

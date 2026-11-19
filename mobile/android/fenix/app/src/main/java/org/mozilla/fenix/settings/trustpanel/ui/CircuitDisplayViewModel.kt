@@ -6,6 +6,7 @@ import androidx.lifecycle.AndroidViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import mozilla.components.browser.engine.gecko.GeckoEngineSession
 import mozilla.components.browser.state.selector.selectedTab
+import mozilla.components.support.ktx.android.org.json.tryGetString
 import org.json.JSONArray
 import org.json.JSONObject
 import org.mozilla.fenix.ext.components
@@ -64,22 +65,15 @@ data class IpAddresses(val ipv4: String?, val ipv6: String?) {
     )
 
     override fun toString(): String {
-        var ret = ""
-        if (!ipv4.isNullOrBlank()) {
-            ret += ipv4
-        }
-        if (!ipv4.isNullOrBlank() && !ipv6.isNullOrBlank()) {
-            ret += ", "
-        }
-        if (!ipv6.isNullOrBlank()) {
-            ret += ipv6
-        }
-        return ret
+        return buildList {
+            if (!ipv4.isNullOrBlank()) add(ipv4)
+            if (!ipv6.isNullOrBlank()) add(ipv6)
+        }.joinToString()
     }
 }
 
 data class Relay(
-    val fingerprint: String,
+    val fingerprint: String?,
     val ipAddresses: IpAddresses,
     val isBridge: Boolean,
     val bridgeType: String?,
@@ -88,11 +82,11 @@ data class Relay(
     constructor(
         relayJsonObject: JSONObject,
     ) : this(
-        fingerprint = relayJsonObject.getString("fingerprint"),
+        fingerprint = relayJsonObject.tryGetString("fingerprint"),
         ipAddresses = IpAddresses(relayJsonObject.getJSONArray("ipAddrs")),
         isBridge = relayJsonObject.getBoolean("isBridge"),
-        bridgeType = relayJsonObject.getString("bridgeType"),
-        regionCode = relayJsonObject.getString("regionCode"),
+        bridgeType = relayJsonObject.tryGetString("bridgeType"),
+        regionCode = relayJsonObject.tryGetString("regionCode"),
     )
 }
 
