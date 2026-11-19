@@ -162,6 +162,50 @@
     <!-- Connection assist. Here "process" is a noun, referring to the execution of a computer program. "Tor process" specifically refers to the execution of the tor program, which is the program that handles the connection to the "Tor network". -->
     <string name="connection_assist_restarting_connection_button">Restarting Tor process…</string>
 
+
+    <!-- Circuit display. "This browser" refers to the browser being used (which is this application; Tor Browser for Android). This will be shown at the start of every circuit -->
+    <string name="this_browser">This browser</string>
+    <!-- Circuit display -->
+    <string name="tor_circuit_display_title">Tor circuit for this site</string>
+    <!-- Circuit display -->
+    <string name="tor_circuit_display_description">If the site loads too slowly or does not load at all, try requesting a new circuit</string>
+    <!-- Circuit display -->
+    <string name="entry_relay_guard">Entry Relay (guard)</string>
+    <!-- Circuit display -->
+    <string name="entry_relay_bridge">Entry Relay (bridge)</string>
+    <!-- Circuit display -->
+    <string name="your_entrance_to_the_tor_network">Your entrance to the Tor network</string>
+    <!-- Circuit display -->
+    <string name="middle_relay">Middle relay</string>
+    <!-- Circuit display -->
+    <string name="adds_an_extra_layer_of_privacy">Adds an extra layer of privacy</string>
+    <!-- Circuit display -->
+    <string name="exit_relay">Exit relay</string>
+    <!-- Circuit display -->
+    <string name="rendezvous_point">Rendezvous point</string>
+    <!-- Circuit display -->
+    <string name="how_you_appear_on_the_internet">How you appear on the internet</string>
+    <!-- Circuit display -->
+    <string name="rendezvous_point_description">Where your connection to the onion site happens</string>
+    <!-- Circuit display. Accessibility description for the bridge icon-->
+    <string name="bridge_icon_a11y">bridge icon</string>
+    <!-- Circuit display -->
+    <string name="protection_panel_new_circuit_for_this_site">New circuit for this site</string>
+    <!-- Circuit display -->
+    <string name="circuit_display_details_a11y">Details</string>
+    <!-- Circuit display -->
+    <string name="circuit_display_learn_more_a11y">learn more</string>
+    <!-- Circuit display -->
+    <string name="some_parts_of_this_site_may_use_a_different_circuit">Some parts of this site may use a different circuit</string>
+    <!-- Circuit display -->
+    <string name="onion_site_relays">Onion site relays</string>
+    <!-- Circuit display -->
+    <string name="multi_path">multi-path</string>
+    <!-- Circuit display -->
+    <string name="single_path">single-path</string>
+    <!-- Circuit display -->
+    <string name="no_path">no-path</string>
+
     <!-- ProtectionPanel strings -->
     <string name="protection_panel_tor_connection_settings_title">Connection Settings</string>
 
