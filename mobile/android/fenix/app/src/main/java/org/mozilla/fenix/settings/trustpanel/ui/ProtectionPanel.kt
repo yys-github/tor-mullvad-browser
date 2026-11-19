@@ -59,6 +59,10 @@ import org.mozilla.fenix.settings.trustpanel.store.WebsiteInfoState
 import org.mozilla.fenix.settings.trustpanel.store.WebsitePermission
 import org.mozilla.fenix.theme.FirefoxTheme
 
+import androidx.compose.foundation.background
+import mozilla.components.compose.base.theme.Theme
+import org.json.JSONArray
+
 private const val DROPDOWN_TEXT_WIDTH_FRACTION = 0.5f
 
 @Suppress("LongParameterList")
@@ -84,6 +88,8 @@ internal fun ProtectionPanel(
     onViewQWACClick: () -> Unit,
     onIPProtectionToggle: () -> Unit,
     onIPProtectionNavigate: () -> Unit,
+    circuitsInfo: Circuits?,
+    onNewCircuitClick: () -> Unit,
 ) {
     val isSiteProtectionEnabled = isTrackingProtectionEnabled && isGlobalTrackingProtectionEnabled
     MenuScaffold(
@@ -123,6 +129,15 @@ internal fun ProtectionPanel(
             onViewCertificateClick = onViewCertificateClick,
             onViewQWACClick = onViewQWACClick,
         )
+
+        if (!isLocalPdf) {
+            CircuitDisplay(
+                modifier = Modifier.background(color = MaterialTheme.colorScheme.surfaceBright),
+                circuitsInfo,
+                websiteInfoState.websiteUrl,
+                onNewCircuitClick,
+            )
+        }
 
         if (!isLocalPdf && !isPrivate) {
             MenuGroup {
@@ -448,7 +463,7 @@ private fun AutoplayDropdownMenu(
 private fun ProtectionPanelPreview(
     @PreviewParameter(ProtectionPanelBannerPreviewProvider::class) state: ProtectionPanelBannerPreviewState
 ) {
-    FirefoxTheme {
+    FirefoxTheme(theme = Theme.Private) {
         Surface {
             ProtectionPanel(
                 websiteInfoState =
@@ -463,7 +478,7 @@ private fun ProtectionPanelPreview(
                 isTrackingProtectionEnabled = state.isTrackingProtectionEnabled,
                 isGlobalTrackingProtectionEnabled = true,
                 isLocalPdf = false,
-                isPrivate = false,
+                isPrivate = true,
                 showIPProtection = true,
                 numberOfTrackersBlocked = 5,
                 websitePermissions =
@@ -484,6 +499,8 @@ private fun ProtectionPanelPreview(
                 onViewQWACClick = {},
                 onIPProtectionToggle = {},
                 onIPProtectionNavigate = {},
+                circuitsInfo = Circuits(JSONArray("[]")),
+                onNewCircuitClick = {},
             )
         }
     }
