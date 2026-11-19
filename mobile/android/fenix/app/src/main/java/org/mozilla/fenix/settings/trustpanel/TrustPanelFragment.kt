@@ -104,8 +104,16 @@ import org.mozilla.fenix.utils.enterSubmenu
 import org.mozilla.fenix.utils.exitMenu
 import org.mozilla.fenix.utils.exitSubmenu
 
+import android.util.Log
+import androidx.fragment.app.viewModels
+import mozilla.components.browser.engine.gecko.GeckoEngineSession
+import mozilla.components.browser.state.selector.selectedTab
+import org.mozilla.fenix.settings.trustpanel.ui.CircuitDisplayViewModel
+
 /** A bottom sheet dialog fragment displaying the unified trust panel. */
 class TrustPanelFragment : BottomSheetDialogFragment() {
+
+    private val circuitDisplayViewModel by viewModels<CircuitDisplayViewModel>()
 
     private val args by navArgs<TrustPanelFragmentArgs>()
     private val trackersBlockedFeature = ViewBoundFeatureWrapper<TrackersBlockedFeature>()
@@ -379,6 +387,16 @@ class TrustPanelFragment : BottomSheetDialogFragment() {
                                         Vpn.SettingsPageTappedExtra(entrypoint = "Trust Panel")
                                     )
                                     store.dispatch(TrustPanelAction.Navigate.IPProtectionSettings)
+                                },
+                                circuitsInfo = circuitDisplayViewModel.circuitsStateFlow.collectAsState().value,
+                                onNewCircuitClick = {
+                                    components.core.store.state.selectedTab?.let {
+                                        (it.engineState.engineSession as GeckoEngineSession).newTorCircuit()
+                                        components.useCases.sessionUseCases.reload.invoke(it.id)
+                                    } ?: Log.e(
+                                        "TrustPanelFragment",
+                                        "selectedTab was null, tab and tor circuit not refreshed",
+                                    )
                                 },
                                 onConnectionSettingsClick = {
                                     findNavController().navigate(

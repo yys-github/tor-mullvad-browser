@@ -59,6 +59,10 @@ import org.mozilla.fenix.settings.trustpanel.store.WebsiteInfoState
 import org.mozilla.fenix.settings.trustpanel.store.WebsitePermission
 import org.mozilla.fenix.theme.FirefoxTheme
 
+import androidx.compose.foundation.background
+import mozilla.components.compose.base.theme.Theme
+import org.json.JSONArray
+
 private const val DROPDOWN_TEXT_WIDTH_FRACTION = 0.5f
 
 @Suppress("LongParameterList")
@@ -84,6 +88,8 @@ internal fun ProtectionPanel(
     onViewQWACClick: () -> Unit,
     onIPProtectionToggle: () -> Unit,
     onIPProtectionNavigate: () -> Unit,
+    circuitsInfo: Circuits?,
+    onNewCircuitClick: () -> Unit,
     onConnectionSettingsClick: () -> Unit,
 ) {
     val isSiteProtectionEnabled = isTrackingProtectionEnabled && isGlobalTrackingProtectionEnabled
@@ -117,6 +123,15 @@ internal fun ProtectionPanel(
             onViewCertificateClick = onViewCertificateClick,
             onViewQWACClick = onViewQWACClick,
         )
+
+        if (!isLocalPdf) {
+            CircuitDisplay(
+                modifier = Modifier.background(color = MaterialTheme.colorScheme.surfaceBright),
+                circuitsInfo,
+                websiteInfoState.websiteUrl,
+                onNewCircuitClick,
+            )
+        }
 
         MenuGroup {
             MenuItem(
@@ -293,7 +308,11 @@ private fun WebsitePermissionsMenuGroup(
     onToggleablePermissionClick: (WebsitePermission.Toggleable) -> Unit,
 ) {
     Column {
-        Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+        ) {
             Text(
                 text = stringResource(id = R.string.protection_panel_permissions_title),
                 color = MaterialTheme.colorScheme.onSurface,
@@ -358,8 +377,9 @@ private fun WebsitePermissionToggle(
     onToggleablePermissionClick: (WebsitePermission.Toggleable) -> Unit,
 ) {
     Column(
-        modifier =
-            Modifier.clickable { onToggleablePermissionClick(websitePermission) }.semantics { role = Role.Switch }
+        modifier = Modifier
+            .clickable { onToggleablePermissionClick(websitePermission) }
+            .semantics { role = Role.Switch },
     ) {
         Text(
             text = toggleLabel,
@@ -390,7 +410,11 @@ private fun AutoplayDropdownMenu(
             )
         }
 
-    Column(modifier = Modifier.clickable { expanded = true }.semantics { role = Role.DropdownList }) {
+    Column(
+        modifier = Modifier
+            .clickable { expanded = true }
+            .semantics { role = Role.DropdownList },
+    ) {
         val placeholderText = dropdownItems.find { it.isChecked }?.text?.value ?: ""
 
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -436,7 +460,7 @@ private fun AutoplayDropdownMenu(
 private fun ProtectionPanelPreview(
     @PreviewParameter(ProtectionPanelBannerPreviewProvider::class) state: ProtectionPanelBannerPreviewState
 ) {
-    FirefoxTheme {
+    FirefoxTheme(theme = Theme.Private) {
         Surface {
             ProtectionPanel(
                 websiteInfoState =
@@ -451,7 +475,7 @@ private fun ProtectionPanelPreview(
                 isTrackingProtectionEnabled = state.isTrackingProtectionEnabled,
                 isGlobalTrackingProtectionEnabled = true,
                 isLocalPdf = false,
-                isPrivate = false,
+                isPrivate = true,
                 showIPProtection = true,
                 numberOfTrackersBlocked = 5,
                 websitePermissions =
@@ -472,6 +496,8 @@ private fun ProtectionPanelPreview(
                 onViewQWACClick = {},
                 onIPProtectionToggle = {},
                 onIPProtectionNavigate = {},
+                circuitsInfo = Circuits(JSONArray("[]")),
+                onNewCircuitClick = {},
                 onConnectionSettingsClick = {},
             )
         }

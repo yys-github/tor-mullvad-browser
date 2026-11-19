@@ -1837,6 +1837,10 @@ class GeckoEngineSession(
         geckoSession.translationsSessionDelegate = GeckoTranslateSessionDelegate(this)
     }
 
+    fun getTorCircuits(): GeckoResult<JSONObject?> {
+        return geckoSession.torCircuits
+    }
+
     fun newTorCircuit() {
         geckoSession.newTorCircuit()
     }
