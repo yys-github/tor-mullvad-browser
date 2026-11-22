@@ -117,7 +117,7 @@ TEST_F(TestUtilityProcess, LaunchAllKinds) {
 
 // Android declares a single `utility` service, so it cannot keep several
 // utility processes alive at once.
-#ifndef ANDROID
+#ifndef BASE_BROWSER_VERSION
 
 // A keep-alive whose process crashed turns inert: letting go of it must not
 // touch anything else.
@@ -216,7 +216,7 @@ TEST_F(TestUtilityProcess, IndependentProcesses) {
   NS_ProcessPendingEvents(nullptr);
 }
 
-#endif  // !ANDROID
+#endif  // !BASE_BROWSER_VERSION
 
 #if defined(XP_WIN)
 static void LoadLibraryCrash_Test() {
