@@ -116,7 +116,7 @@ TEST_F(TestUtilityProcess, LaunchAllKinds) {
 // SandboxingKind::HW_INFERENCE does not exist on Android, and the test below
 // also keeps a second utility process alive alongside it, which Android cannot
 // do: it declares a single `utility` service.
-#ifndef ANDROID
+#ifndef BASE_BROWSER_VERSION
 
 // Checks that a request arriving in the window right after teardown launches
 // a fresh process. HWInferenceParent is bound to PHWInference, a separate
