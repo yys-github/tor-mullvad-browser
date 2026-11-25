@@ -75,7 +75,7 @@ features:
       enabled:
         description: If true, the feature is enabled.
         type: Boolean
-        default: true
+        default: false
 
   migrate-onboarding-state:
     description: >
