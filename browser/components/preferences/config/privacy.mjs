@@ -2332,6 +2332,9 @@ Preferences.addSetting({
  * @returns {{ origin: string, rule: string }[]}
  */
 function getIPPSiteRules() {
+  if (lazy.AppConstants.BASE_BROWSER_VERSION) {
+    return [];
+  }
   let { INCLUDED, EXCLUDED } = lazy.IPPPrincipalRules;
   let { ALLOW_ACTION, DENY_ACTION } = Ci.nsIPermissionManager;
   return Services.perms
