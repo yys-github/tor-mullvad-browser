@@ -23,7 +23,6 @@ object HarnessPreferenceState {
         add("homepage.openAlways", R.string.pref_key_start_on_home_always)
         add("homepage.openLastTab", R.string.pref_key_start_on_home_never)
         add("toolbar.bottom", R.string.pref_key_toolbar_bottom)
-        add("toolbar.expanded", R.string.pref_key_toolbar_expanded)
         add("privateBrowsing.allowScreenshots", R.string.pref_key_allow_screenshots_in_private_mode)
         add("deleteOnQuit.enabled", R.string.pref_key_delete_browsing_data_on_quit)
         DeleteBrowsingDataOnQuitType.entries.forEach { type ->
