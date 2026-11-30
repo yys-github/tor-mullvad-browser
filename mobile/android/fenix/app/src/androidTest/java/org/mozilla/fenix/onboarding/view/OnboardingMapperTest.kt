@@ -303,7 +303,7 @@ class OnboardingMapperTest {
         val cardDataWithoutType =
             OnboardingCardData(
                 cardType = null,
-                imageRes = R.drawable.ic_onboarding_sync,
+                imageRes = crashR.drawable.mozac_lib_crash_notification,
                 title = StringHolder(null, "unknown card title"),
                 body = StringHolder(null, "unknown card body"),
                 primaryButtonLabel = StringHolder(null, "unknown card primary button text"),
@@ -399,7 +399,7 @@ private val syncCardDataNoConditions =
 private val syncCardDataUnknownDisqualifier =
     OnboardingCardData(
         cardType = OnboardingCardType.SYNC_SIGN_IN,
-        imageRes = R.drawable.ic_onboarding_customize_toolbar,
+        imageRes = crashR.drawable.mozac_lib_crash_notification,
         title = StringHolder(null, "sync title"),
         body = StringHolder(null, "sync body"),
         primaryButtonLabel = StringHolder(null, "sync primary button text"),
