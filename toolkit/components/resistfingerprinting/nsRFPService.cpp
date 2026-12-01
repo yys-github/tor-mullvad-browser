@@ -441,6 +441,10 @@ void nsRFPService::PrefChanged(const char* aPref) {
   if (pref.EqualsLiteral(RESIST_FINGERPRINTINGPROTECTION_OVERRIDE_PREF) ||
       pref.EqualsLiteral(RESIST_FINGERPRINTINGPROTECTION_OVERRIDE_BASE_PREF)) {
     UpdateFPPOverrideList();
+    // nsContentUtils' RFP pref callback may run before this one and see the
+    // stale override list, so refresh the sandboxes again now that it's
+    // updated.
+    xpc::RefreshSandboxesRTPCallerType();
   } else if (pref.EqualsLiteral(GLEAN_DATA_SUBMISSION_PREF)) {
     if (XRE_IsParentProcess() &&
         !Preferences::GetBool(GLEAN_DATA_SUBMISSION_PREF, false)) {
