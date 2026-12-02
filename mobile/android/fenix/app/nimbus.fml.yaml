@@ -42,6 +42,7 @@ features:
         If the section is enabled, it should be toggleable in the settings screen, and on by default."
         type: Map<HomeScreenSection, Boolean>
         default:
+          # tor-browser#45522: Flipped by us (TODO: better description)
           {
             "top-sites": false,
             "jump-back-in": false,
@@ -52,6 +53,7 @@ features:
             "privacy-report": false,
           }
     defaults:
+      # tor-browser#45522: Flipped by us (TODO: better description)
       - channel: nightly
         value: {
           "sections-enabled": {
@@ -123,6 +125,7 @@ features:
       enable-event-timestamps:
         description: "Enables precise event timestamps for Glean events"
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
       delay-ping-lifetime-io:
         description: "Glean will delay io for ping lifetime metrics"
@@ -185,6 +188,7 @@ features:
       show-snackbar:
         description: If true, the user will see the snackbar after sharing a link, allowing quick navigation to settings.
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
     defaults:
       - channel: developer
@@ -237,8 +241,8 @@ features:
         type: Boolean
         default: false
 
-# https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/45148#note_3442224
-# Disabeling until stable upstream, so if default is turned to true, we can revisit, or allow and delete this
+  # https://gitlab.torproject.org/tpo/applications/tor-browser/-/work_items/45148#note_3442224
+  # Disabeling until stable upstream, so if default is turned to true, we can revisit, or allow and delete this
   import-bookmarks:
     description: A feature that lets users import bookmarks from another browser.
     variables:
@@ -249,12 +253,15 @@ features:
     defaults:
       - channel: developer
         value:
+          # tor-browser#45148: disabled until stable upstream
           enabled: false
       - channel: nightly
         value:
+          # tor-browser#45148: disabled until stable upstream
           enabled: false
       - channel: beta
         value:
+          # tor-browser#45148: disabled until stable upstream
           enabled: false
 
   setup-checklist:
@@ -310,10 +317,12 @@ features:
     defaults:
       - channel: developer
         value:
+          # tor-browser#45522: Flipped by us (TODO: better description)
           enabled: false
           boost-amp-wiki: false
       - channel: nightly
         value:
+          # tor-browser#45522: Flipped by us (TODO: better description)
           enabled: false
 
   nimbus-is-ready:
@@ -333,41 +342,48 @@ features:
         description: >
           Show the primary toolbar entry point into the translations feature. (Translations icon on URL toolbar.)
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
       main-flow-browser-menu-enabled:
         description: >
           Show the browser menu entry point into the translations feature. ('Translate Page' on browser menu.)
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
       page-settings-enabled:
         description: >
           Show the page settings entry point within the translations feature. (Gear icon on the translations main flow page.)
           'main-flow-toolbar-enabled' or 'main-flow-browser-menu-enabled' must also be enabled for users to access this feature.
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
       global-settings-enabled:
         description: >
           Show the global settings entry point within the translations feature. ('Translation Settings' on the page settings view.)
           'page-settings-enabled' must also be enabled for users to access this feature.
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
       global-lang-settings-enabled:
         description: >
           Show the global language options entry point for automatically translating. ('Automatic Translation' on the global settings view.)
           'global-settings-enabled' must also be enabled for users to access this feature.
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
       global-site-settings-enabled:
         description: >
           Show the global never translate this site options entry point for site management. ('Never translate these sites' on the global settings view.)
           'global-settings-enabled' must also be enabled for users to access this feature.
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
       downloads-enabled:
         description: >
           Show the global language model download options entry point for translations. ('Download languages' on the global settings view.)
           'global-settings-enabled' must also be enabled for users to access this feature.
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
 
   minimal-addressbar:
@@ -435,6 +451,7 @@ features:
           show a "close" button for tabs that are currently open on other supported devices
           in the synced tabs tray.
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
 
   fission:
@@ -505,6 +522,7 @@ features:
           Enables / disables fingerprinting protection in private browsing mode.
           Unset leaves the existing setting alone.
         type: Option<Boolean>
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
       overrides:
         description: >
@@ -564,6 +582,7 @@ features:
         description: >
           Enables / disables third-party cookie blocking in private browsing mode.
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
 
   safe-browsing-v5:
@@ -827,6 +846,7 @@ features:
         description: >
           Uses search configuration from remote servers .
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
   search-config-v3:
     description: Feature to read search configuration from the search-config-v3 collection.
@@ -857,6 +877,7 @@ features:
         description: >
           When `true`, include DoH settings in the settings UI.
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
       autoselect-enabled:
         description: >
@@ -866,6 +887,8 @@ features:
     defaults:
       - channel: nightly
         value:
+          # tor-browser#45508: Flipped upstream between 158 and 160, restored
+          # false for us, since we do not want DoH.
           autoselect-enabled: false
 
   private-browsing-lock:
@@ -903,6 +926,7 @@ features:
           opening_animation_enabled: false
       - channel: nightly
         value:
+          # tor-browser#45522: Flipped by us (TODO: better description)
           opening_animation_enabled: false
 
   tab-groups:
@@ -912,6 +936,7 @@ features:
         description: >
           Whether or not to enable the tab groups feature.
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
   tab-groups-drag-and-drop:
     description: Control the visibility of drag and drop for tab groups.
@@ -927,9 +952,11 @@ features:
           enabled: false
       - channel: beta
         value:
+          # tor-browser#45522: Flipped by us (TODO: better description)
           enabled: false
       - channel: nightly
         value:
+          # tor-browser#45522: Flipped by us (TODO: better description)
           enabled: false
   tab-groups-onboarding:
     description: Control the visibility of onboarding for tab groups.
@@ -1065,6 +1092,7 @@ features:
       enabled:
         description: If true, Email Mask feature is enabled.
         type: Boolean
+        # tor-browser#45522: Flipped by us (TODO: better description)
         default: false
 
   ip-protection:
@@ -1182,9 +1210,11 @@ features:
     defaults:
       - channel: developer
         value:
+          # tor-browser#45522: Flipped by us (TODO: better description)
           enabled: false
       - channel: nightly
         value:
+          # tor-browser#45522: Flipped by us (TODO: better description)
           enabled: false
 
   voice-search-in-display-mode:
