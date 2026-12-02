@@ -19,9 +19,11 @@ import java.io.File
 import junit.framework.TestCase.assertTrue
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import mozilla.components.support.test.any
+import mozilla.components.support.test.argumentCaptor
 import mozilla.components.support.test.eq
 import mozilla.components.support.test.mock
 import mozilla.components.support.test.robolectric.testContext
@@ -955,6 +957,222 @@ class DefaultDownloadFileUtilsTest {
             }
 
         assertEquals(false, result)
+    }
+
+    @Test
+    fun `Given uppercase or mixed-case PDF extension with generic contentType When createOpenFileIntent is called Then it pins the intent to the app package with EXTRA_IS_PDF`() {
+        val directoryPath = "content://downloads"
+        val uri = "content://path/to/report".toUri()
+
+        val testCases = listOf("report.PDF", "report.Pdf", "report.pDf")
+
+        testCases.forEach { fileName ->
+            val fileUtils =
+                spy(
+                    DefaultDownloadFileUtils(
+                        context = testContext,
+                        downloadLocation = { "/storage/emulated/0/Download" },
+                    ),
+                )
+            doReturn(uri).`when`(fileUtils).findDownloadFileUri(fileName, directoryPath)
+            doReturn("application/octet-stream").`when`(fileUtils).getSafeContentType(any(), any(), any())
+
+            val intent = fileUtils.createOpenFileIntent(fileName, directoryPath, "application/octet-stream")
+
+            assertEquals(testContext.packageName, intent.`package`, "Expected package pinning for $fileName")
+            assertEquals(DefaultDownloadFileUtils.PDF_MIME_TYPE, intent.type, "Expected normalized PDF MIME type for $fileName")
+            assertTrue(intent.getBooleanExtra(DefaultDownloadFileUtils.EXTRA_IS_PDF, false))
+        }
+    }
+
+    @Test
+    fun `Given uppercase or parameterized PDF downloadContentType When createOpenFileIntent is called Then it pins the intent to the app package with EXTRA_IS_PDF`() {
+        val fileName = "document"
+        val directoryPath = "content://downloads"
+        val uri = "content://path/to/document".toUri()
+
+        val testCases = listOf(
+            "APPLICATION/PDF",
+            "Application/Pdf",
+            "application/pdf; qs=0.001",
+            " APPLICATION/PDF ; charset=utf-8 ",
+        )
+
+        testCases.forEach { downloadContentType ->
+            val fileUtils =
+                spy(
+                    DefaultDownloadFileUtils(
+                        context = testContext,
+                        downloadLocation = { "/storage/emulated/0/Download" },
+                    ),
+                )
+            doReturn(uri).`when`(fileUtils).findDownloadFileUri(fileName, directoryPath)
+            doReturn("application/octet-stream").`when`(fileUtils).getSafeContentType(any(), any(), any())
+
+            val intent = fileUtils.createOpenFileIntent(fileName, directoryPath, downloadContentType)
+
+            assertEquals(
+                testContext.packageName,
+                intent.`package`,
+                "Expected package pinning for contentType=$downloadContentType",
+            )
+            assertEquals(
+                DefaultDownloadFileUtils.PDF_MIME_TYPE,
+                intent.type,
+                "Expected normalized PDF MIME type for contentType=$downloadContentType",
+            )
+            assertTrue(intent.getBooleanExtra(DefaultDownloadFileUtils.EXTRA_IS_PDF, false))
+        }
+    }
+
+    @Test
+    fun `Given resolved safe content type is PDF When createOpenFileIntent is called Then it pins the intent to the app package with EXTRA_IS_PDF`() {
+        val fileName = "document"
+        val directoryPath = "content://downloads"
+        val uri = "content://path/to/document".toUri()
+
+        val testCases = listOf(
+            "application/pdf",
+            "APPLICATION/PDF",
+            "application/pdf; charset=utf-8",
+        )
+
+        testCases.forEach { resolvedContentType ->
+            val fileUtils =
+                spy(
+                    DefaultDownloadFileUtils(
+                        context = testContext,
+                        downloadLocation = { "/storage/emulated/0/Download" },
+                    ),
+                )
+            doReturn(uri).`when`(fileUtils).findDownloadFileUri(fileName, directoryPath)
+            doReturn(resolvedContentType).`when`(fileUtils).getSafeContentType(any(), any(), any())
+
+            val intent = fileUtils.createOpenFileIntent(fileName, directoryPath, "application/octet-stream")
+
+            assertEquals(
+                testContext.packageName,
+                intent.`package`,
+                "Expected package pinning for resolvedContentType=$resolvedContentType",
+            )
+            assertEquals(
+                DefaultDownloadFileUtils.PDF_MIME_TYPE,
+                intent.type,
+                "Expected normalized PDF MIME type for resolvedContentType=$resolvedContentType",
+            )
+            assertTrue(intent.getBooleanExtra(DefaultDownloadFileUtils.EXTRA_IS_PDF, false))
+        }
+    }
+
+    @Test
+    fun `Given non-PDF file When createOpenFileIntent is called Then it does not pin the package or set EXTRA_IS_PDF`() {
+        val directoryPath = "content://downloads"
+        val uri = "content://path/to/file".toUri()
+
+        val testCases = listOf(
+            "page.html" to "text/html",
+            "img.png" to "image/png",
+            "report.pdf.html" to "text/html",
+        )
+
+        testCases.forEach { (fileName, contentType) ->
+            val fileUtils =
+                spy(
+                    DefaultDownloadFileUtils(
+                        context = testContext,
+                        downloadLocation = { "/storage/emulated/0/Download" },
+                    ),
+                )
+            doReturn(uri).`when`(fileUtils).findDownloadFileUri(fileName, directoryPath)
+            doReturn(contentType).`when`(fileUtils).getSafeContentType(any(), any(), any())
+
+            val intent = fileUtils.createOpenFileIntent(fileName, directoryPath, contentType)
+
+            assertNull(intent.`package`, "Did not expect package pinning for $fileName ($contentType)")
+            assertFalse(intent.getBooleanExtra(DefaultDownloadFileUtils.EXTRA_IS_PDF, false))
+        }
+    }
+
+    @Test
+    fun `Given uppercase PDF extension served as octet-stream When openFile is called Then it starts a package-pinned PDF intent`() {
+        // Explicitly test scenario based off tor-browser#45539 provided example
+        val context = spy(testContext)
+        val fileName = "report.PDF"
+        val directoryPath = "/storage/emulated/0/Download"
+        val uri = "content://downloads/public_downloads/1".toUri()
+        val fileUtils =
+            spy(
+                DefaultDownloadFileUtils(
+                    context = context,
+                    downloadLocation = { directoryPath },
+                ),
+            )
+        doReturn(uri).`when`(fileUtils).findDownloadFileUri(fileName, directoryPath)
+        doReturn("application/pdf").`when`(fileUtils).getSafeContentType(any(), any(), any())
+
+        val result = fileUtils.openFile(fileName, directoryPath, "application/octet-stream")
+
+        val intentCaptor = argumentCaptor<Intent>()
+        verify(context).startActivity(intentCaptor.capture())
+        assertTrue(result)
+        assertEquals(Intent.ACTION_VIEW, intentCaptor.value.action)
+        assertEquals(context.packageName, intentCaptor.value.`package`)
+        assertTrue(intentCaptor.value.getBooleanExtra(DefaultDownloadFileUtils.EXTRA_IS_PDF, false))
+        assertFalse(intentCaptor.value.hasExtra(TorUtils.TORBROWSER_START_ACTIVITY_PROMPT))
+    }
+
+    @Test
+    fun `Given non-PDF file When openFile is called Then it delegates to TorUtils startActivityPrompt`() {
+        val context = spy(testContext)
+        val fileName = "page.html"
+        val directoryPath = "/storage/emulated/0/Download"
+        val uri = "content://downloads/public_downloads/2".toUri()
+        val fileUtils =
+            spy(
+                DefaultDownloadFileUtils(
+                    context = context,
+                    downloadLocation = { directoryPath },
+                ),
+            )
+        doReturn(uri).`when`(fileUtils).findDownloadFileUri(fileName, directoryPath)
+        doReturn("text/html").`when`(fileUtils).getSafeContentType(any(), any(), any())
+
+        val result = fileUtils.openFile(fileName, directoryPath, "text/html")
+
+        val intentCaptor = argumentCaptor<Intent>()
+        verify(context).startActivity(intentCaptor.capture())
+        assertTrue(result)
+        assertEquals(context.applicationContext.packageName, intentCaptor.value.`package`)
+        assertTrue(intentCaptor.value.hasExtra(TorUtils.TORBROWSER_START_ACTIVITY_PROMPT))
+    }
+
+    @Test
+    fun `Given unpinned PDF intent When openFile is called Then it fails closed and delegates to TorUtils startActivityPrompt`() {
+        val context = spy(testContext)
+        val fileName = "report.pdf"
+        val directoryPath = "/storage/emulated/0/Download"
+        val uri = "content://downloads/public_downloads/3".toUri()
+        val unpinnedPdfIntent =
+            Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, DefaultDownloadFileUtils.PDF_MIME_TYPE)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION
+            }
+        val fileUtils =
+            spy(
+                DefaultDownloadFileUtils(
+                    context = context,
+                    downloadLocation = { directoryPath },
+                ),
+            )
+        doReturn(unpinnedPdfIntent).`when`(fileUtils).createOpenFileIntent(fileName, directoryPath, DefaultDownloadFileUtils.PDF_MIME_TYPE)
+
+        val result = fileUtils.openFile(fileName, directoryPath, DefaultDownloadFileUtils.PDF_MIME_TYPE)
+
+        val intentCaptor = argumentCaptor<Intent>()
+        verify(context).startActivity(intentCaptor.capture())
+        assertTrue(result)
+        assertEquals(context.applicationContext.packageName, intentCaptor.value.`package`)
+        assertTrue(intentCaptor.value.hasExtra(TorUtils.TORBROWSER_START_ACTIVITY_PROMPT))
     }
 
     companion object {

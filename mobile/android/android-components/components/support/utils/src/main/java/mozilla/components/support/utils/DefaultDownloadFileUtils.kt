@@ -63,6 +63,8 @@ class DefaultDownloadFileUtils(
         private const val SCHEME_FILE = "file"
         private const val FILE_PROVIDER_EXTENSION = ".feature.downloads.fileprovider"
 
+        const val PDF_EXTENSION = "pdf"
+        const val PDF_MIME_TYPE = "application/pdf"
         const val EXTRA_IS_PDF = "mozilla.components.feature.downloads.extras.IS_PDF"
     }
 
@@ -111,7 +113,7 @@ class DefaultDownloadFileUtils(
             if (newIntent.getBooleanExtra(
                     EXTRA_IS_PDF,
                     false,
-                ) || newIntent.type == INTENT_TYPE_PDF
+                ) && newIntent.`package` == context.packageName
             ) {
                 context.startActivity(newIntent)
             } else {
@@ -131,16 +133,21 @@ class DefaultDownloadFileUtils(
         val shareableUri = findShareableDownloadFileUri(fileName, directoryPath)
 
         return if (shareableUri != null) {
+            val contentType = getSafeContentType(fileName, downloadContentType, shareableUri)
+
+            // Perform check(s) if content is a PDF, as PDF content should be opened directly in TBA
+            val isPdf =
+                sanitizeMimeType(contentType).equals(PDF_MIME_TYPE, ignoreCase = true) ||
+                    sanitizeMimeType(downloadContentType).equals(PDF_MIME_TYPE, ignoreCase = true) ||
+                    fileName?.let { File(it).extension.equals(PDF_EXTENSION, ignoreCase = true) } == true
+
             val newIntent = Intent(Intent.ACTION_VIEW).apply {
                 setDataAndType(
                     shareableUri,
-                    getSafeContentType(fileName, downloadContentType, shareableUri),
+                    if (isPdf) PDF_MIME_TYPE else contentType,
                 )
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION
             }
-
-            val isPdf: Boolean = (downloadContentType == "application/pdf" ||
-                fileName?.let { File(it).extension } == "pdf")
 
             if (isPdf) {
                 newIntent.setPackage(context.packageName) // Set it to open in TBA
