@@ -450,7 +450,7 @@ class OnboardingMapperTest {
         val cardDataWithoutType =
             OnboardingCardData(
                 cardType = null,
-                imageRes = R.drawable.ic_onboarding_search_widget,
+                imageRes = crashR.drawable.mozac_lib_crash_notification,
                 title = StringHolder(null, "add search widget title"),
                 body = StringHolder(null, "add search widget body"),
                 primaryButtonLabel = StringHolder(null, "add search widget primary button text"),
