@@ -160,6 +160,7 @@ MOZ_SRC_FILES += [
     "SerialDeviceSharingHelper.sys.mjs",
     "TorProviderExternalNotification.sys.mjs",
     "TorSettingsNotification.sys.mjs",
+    "TorStrings.sys.mjs",
     "TorUIUtils.sys.mjs",
     "UIDensityTelemetry.sys.mjs",
 ]
