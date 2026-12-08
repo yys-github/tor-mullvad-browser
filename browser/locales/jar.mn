@@ -28,4 +28,8 @@
     locale/browser/sitePermissions.properties      (%chrome/browser/sitePermissions.properties)
     locale/browser/taskbar.properties              (%chrome/browser/taskbar.properties)
     locale/browser/downloads/downloads.properties  (%chrome/browser/downloads/downloads.properties)
+    locale/browser/onionLocation.properties         (%chrome/browser/onionLocation.properties)
+    locale/browser/settings.properties              (%chrome/browser/settings.properties)
+    locale/browser/torConnect.properties            (%chrome/browser/torConnect.properties)
+    locale/browser/torlauncher.properties           (%chrome/browser/torlauncher.properties)
 % locale browser-region @AB_CD@ %locale/browser-region/
