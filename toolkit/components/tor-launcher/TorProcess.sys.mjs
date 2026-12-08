@@ -376,7 +376,7 @@ export class TorProcess {
     if (socksPortArg) {
       const socksPortFlags = Services.prefs.getCharPref(
         "extensions.torlauncher.socks_port_flags",
-        "IPv6Traffic PreferIPv6 KeepAliveIsolateSOCKSAuth"
+        ""
       );
       if (socksPortFlags) {
         socksPortArg += " " + socksPortFlags;
