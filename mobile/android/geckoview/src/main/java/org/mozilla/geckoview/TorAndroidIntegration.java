@@ -253,7 +253,8 @@ public class TorAndroidIntegration implements BundleEventListener {
     }
 
     boolean tcpSocks = message.getBoolean("tcpSocks", false);
-    mTorProcess = new TorProcess(handle, tcpSocks);
+    String socksFlags = message.getString("socksFlags", "");
+    mTorProcess = new TorProcess(handle, tcpSocks, socksFlags);
 
     GeckoBundle bundle = new GeckoBundle(3);
     bundle.putString("controlPortPath", mIpcDirectory + CONTROL_PORT_FILE);
@@ -292,11 +293,13 @@ public class TorAndroidIntegration implements BundleEventListener {
     private static final String EVENT_TOR_EXITED = "GeckoView:Tor:TorExited";
     private final String mHandle;
     private final boolean mTcpSocks;
+    private final String mSocksFlags;
     private Process mProcess = null;
 
-    TorProcess(String handle, boolean tcpSocks) {
+    TorProcess(String handle, boolean tcpSocks, String socksFlags) {
       mHandle = handle;
       mTcpSocks = tcpSocks;
+      mSocksFlags = socksFlags;
       setName("tor-process-" + handle);
       start();
     }
@@ -312,12 +315,11 @@ public class TorAndroidIntegration implements BundleEventListener {
       args.add("1");
       args.add("+__ControlPort");
       args.add("unix:" + ipcDir + CONTROL_PORT_FILE);
-      final String socksFlags = " IPv6Traffic PreferIPv6 KeepAliveIsolateSOCKSAuth";
       args.add("+__SocksPort");
-      args.add("unix:" + ipcDir + SOCKS_FILE + socksFlags);
+      args.add("unix:" + ipcDir + SOCKS_FILE + " " + mSocksFlags);
       if (mTcpSocks) {
         args.add("+__SocksPort");
-        args.add("auto " + socksFlags);
+        args.add("auto " + mSocksFlags);
       }
       args.add("CookieAuthentication");
       args.add("1");
