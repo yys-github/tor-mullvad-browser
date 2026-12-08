@@ -239,10 +239,6 @@
 ; Base Browser
 @RESPATH@/components/SecurityLevel.manifest
 
-; Tor Browser localization files
-@RESPATH@/chrome/torbutton.manifest
-@RESPATH@/chrome/torbutton/*
-
 ; Tor integration
 @RESPATH@/components/tor-launcher.manifest
 

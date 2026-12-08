@@ -233,7 +233,6 @@ MOZ_SRC_FILES += [
     "TorAndroidIntegration.sys.mjs",
     "TorConnect.sys.mjs",
     "TorSettings.sys.mjs",
-    "TorStrings.sys.mjs",
 ]
 
 if CONFIG["MOZ_ASAN_REPORTER"]:

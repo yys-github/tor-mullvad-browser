@@ -13,7 +13,8 @@ function getLocale() {
 /**
  * Tor Property String Bundle
  *
- * Property strings loaded from torbutton/tor-launcher, but provide a fallback in case they aren't available
+ * Strings loaded from legacy .properties files, with an additional hardcoded
+ * fallback, as .properties do not fallback automatically like Fluent.
  */
 class TorPropertyStringBundle {
   constructor(aBundleURL, aPrefix) {
@@ -74,7 +75,7 @@ const Loader = {
     };
 
     const tsb = new TorPropertyStringBundle(
-      "chrome://torbutton/locale/settings.properties",
+      "chrome://browser/locale/settings.properties",
       "settings."
     );
     return tsb.getStrings(strings);
@@ -197,11 +198,11 @@ const Loader = {
     };
 
     const tsb = new TorPropertyStringBundle(
-      "chrome://torbutton/locale/torConnect.properties",
+      "chrome://browser/locale/torConnect.properties",
       "torConnect."
     );
     const tlsb = new TorPropertyStringBundle(
-      "chrome://torbutton/locale/torlauncher.properties",
+      "chrome://browser/locale/torlauncher.properties",
       "torlauncher."
     );
     return {
@@ -232,7 +233,7 @@ const Loader = {
     };
 
     const tsb = new TorPropertyStringBundle(
-      ["chrome://torbutton/locale/onionLocation.properties"],
+      ["chrome://browser/locale/onionLocation.properties"],
       "onionLocation."
     );
     return {
