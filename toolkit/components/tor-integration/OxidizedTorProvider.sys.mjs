@@ -206,6 +206,6 @@ export class OxidizedCtorProvider extends OxidizedTorProvider {
     if (!Services.tor) {
       throw new Error("The Tor service is not available!");
     }
-    Services.tor.createProvider(callback);
+    Services.tor.createCtorProvider(callback);
   }
 }
