@@ -150,5 +150,5 @@ interface torITorService : nsISupports {
   torITorControlPort createControlPort(in ACString host, in long port);
   torITorControlPort createControlPortIPC(in nsIFile socket);
 
-  void createProvider(in torITorProviderInitializationCallback callback);
+  void createCtorProvider(in torITorProviderInitializationCallback callback);
 };

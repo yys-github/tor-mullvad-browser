@@ -17,19 +17,20 @@ use xpcom::RefPtr;
 #[allow(unused)]
 use xpcom::interfaces::torITorControlPort;
 
-use super::{control_socket::ControlSocketXpcom, plumbing::*};
+use super::control_socket::ControlSocketXpcom;
+use crate::plumbing::*;
 
 #[xpcom(implement(torITorControlPort), atomic)]
-pub struct ControlPortXpcom {
+pub(crate) struct ControlPortXpcom {
     control_port: TorController<ControlPort>,
 }
 
 impl ControlPortXpcom {
-    pub fn new_ipc(socket: &nsIFile) -> Result<RefPtr<Self>, nsresult> {
+    pub(crate) fn new_ipc(socket: &nsIFile) -> Result<RefPtr<Self>, nsresult> {
         Self::new(Box::new(ControlSocketXpcom::new_ipc(socket)?))
     }
 
-    pub fn new_tcp(host: &nsACString, port: i32) -> Result<RefPtr<Self>, nsresult> {
+    pub(crate) fn new_tcp(host: &nsACString, port: i32) -> Result<RefPtr<Self>, nsresult> {
         Self::new(Box::new(ControlSocketXpcom::new_tcp(host, port)?))
     }
 
@@ -39,7 +40,7 @@ impl ControlPortXpcom {
     }
 
     xpcom_method!(close => Close());
-    pub fn close(&self) -> Result<(), nsresult> {
+    fn close(&self) -> Result<(), nsresult> {
         self.control_port.close().map_err(|e| match e {
             ControllerError::ConnectionError(rv) => nsresult(rv),
             _ => NS_ERROR_UNEXPECTED,
@@ -54,7 +55,7 @@ impl ControlPortXpcom {
     }
 
     xpcom_method!(authenticate => Authenticate(password: *const ThinVec<u8>, callback: *const torITorReplyCallback));
-    pub fn authenticate(
+    fn authenticate(
         &self,
         password: &ThinVec<u8>,
         callback: *const torITorReplyCallback,
@@ -126,7 +127,7 @@ impl ControlPortXpcom {
     }
 
     xpcom_method!(get_bridges => GetBridges(callback: *const torITorReplyCallback));
-    pub fn get_bridges(&self, callback: *const torITorReplyCallback) -> Result<(), nsresult> {
+    fn get_bridges(&self, callback: *const torITorReplyCallback) -> Result<(), nsresult> {
         self.control_port.get_bridges(make_xpcom_handler_mapped(
             callback,
             |bridges: Vec<Bridge>| {
@@ -140,7 +141,7 @@ impl ControlPortXpcom {
     }
 
     xpcom_method!(get_pluggable_transports => GetPluggableTransports(callback: *const torITorReplyCallback));
-    pub fn get_pluggable_transports(
+    fn get_pluggable_transports(
         &self,
         callback: *const torITorReplyCallback,
     ) -> Result<(), nsresult> {
