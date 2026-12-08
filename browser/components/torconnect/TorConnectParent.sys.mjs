@@ -1,6 +1,6 @@
 // Copyright (c) 2021, The Tor Project, Inc.
 
-import { TorStrings } from "moz-src:///toolkit/modules/TorStrings.sys.mjs";
+import { TorStrings } from "moz-src:///browser/modules/TorStrings.sys.mjs";
 import {
   TorConnect,
   TorConnectStage,
