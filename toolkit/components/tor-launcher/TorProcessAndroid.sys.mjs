@@ -90,6 +90,10 @@ export class TorProcessAndroid {
             "extensions.torlauncher.socks_port_use_tcp",
             false
           ),
+          socksFlags: Services.prefs.getCharPref(
+            "extensions.torlauncher.socks_port_flags",
+            ""
+          ),
         }
       );
       logger.debug("Sent the start event.");
