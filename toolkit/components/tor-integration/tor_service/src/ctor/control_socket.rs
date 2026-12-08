@@ -26,7 +26,7 @@ use xpcom::{get_service, getter_addrefs, RefPtr, XpCom};
 
 /// The control socket inner implementation.
 /// It uses more of an XPCOM-style for the code.
-pub struct ControlSocketXpcom {
+pub(super) struct ControlSocketXpcom {
     transport: RefPtr<nsISocketTransport>,
     input_stream: RefPtr<nsIAsyncInputStream>,
     output_stream: RefPtr<nsIAsyncOutputStream>,
@@ -34,7 +34,7 @@ pub struct ControlSocketXpcom {
 }
 
 impl ControlSocketXpcom {
-    pub fn new_ipc(socket: &nsIFile) -> Result<Self, nsresult> {
+    pub(super) fn new_ipc(socket: &nsIFile) -> Result<Self, nsresult> {
         let sts = get_service::<nsISocketTransportService>(cstr!(
             "@mozilla.org/network/socket-transport-service;1"
         ))
@@ -44,7 +44,7 @@ impl ControlSocketXpcom {
         Self::new(transport)
     }
 
-    pub fn new_tcp(host: &nsACString, port: i32) -> Result<Self, nsresult> {
+    pub(super) fn new_tcp(host: &nsACString, port: i32) -> Result<Self, nsresult> {
         let sts = get_service::<nsISocketTransportService>(cstr!(
             "@mozilla.org/network/socket-transport-service;1"
         ))
@@ -226,7 +226,7 @@ struct ReadCallback {
 }
 
 impl ReadCallback {
-    pub fn new(callback: Box<dyn FnOnce()>) -> RefPtr<Self> {
+    fn new(callback: Box<dyn FnOnce()>) -> RefPtr<Self> {
         Self::allocate(InitReadCallback {
             callback: RefCell::new(Some(callback)),
         })
@@ -250,7 +250,7 @@ struct WriteCallback {
 }
 
 impl WriteCallback {
-    pub fn new(callback: Box<dyn FnOnce(Result<(), ControlSocketError>)>) -> RefPtr<Self> {
+    fn new(callback: Box<dyn FnOnce(Result<(), ControlSocketError>)>) -> RefPtr<Self> {
         Self::allocate(InitWriteCallback {
             callback: RefCell::new(Some(callback)),
         })
@@ -261,7 +261,7 @@ impl WriteCallback {
         self.call(Ok(()))
     }
 
-    pub fn call(&self, value: Result<(), ControlSocketError>) -> Result<(), nsresult> {
+    fn call(&self, value: Result<(), ControlSocketError>) -> Result<(), nsresult> {
         let callback = self.callback.borrow_mut().take();
         match callback {
             Some(f) => {
