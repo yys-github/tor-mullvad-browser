@@ -706,7 +706,7 @@
 
         <receiver
             android:name=".widget.glance.SearchBarWidgetReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -717,7 +717,7 @@
 
         <receiver
             android:name=".widget.glance.SearchBarWithLensWidgetReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -728,7 +728,7 @@
 
         <receiver
             android:name=".widget.glance.CompactSearchBarWidgetReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
