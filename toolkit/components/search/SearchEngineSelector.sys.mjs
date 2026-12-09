@@ -377,10 +377,11 @@ export class SearchEngineSelector {
       // For Base Browser, load the config from a local file, rather than
       // #remoteConfig. tor-browser#43525.
       lazy.logConsole.debug("Fetching base-browser-search-engines.json");
-      return (await fetch(
-        "chrome://global/content/search/base-browser-search-engines.json"
-      )).json();
-      return engines;
+      return (
+        await fetch(
+          "chrome://global/content/search/base-browser-search-engines.json"
+        )
+      ).json();
     }
 
     let result = [];
