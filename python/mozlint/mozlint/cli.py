@@ -28,6 +28,7 @@ INACTIVE_LINTERS = [
     "cargo-audit",
     "codespell",
     "condprof-addons",
+    "extra-js-modules",  # tor-browser#45566
     "file-perm",
     "ignorefile",
     "license",
