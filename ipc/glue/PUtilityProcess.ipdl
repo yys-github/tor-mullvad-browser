@@ -57,9 +57,9 @@ namespace ipc {
 [NeedsOtherPid, ChildProc=Utility]
 protocol PUtilityProcess
 {
-#ifndef ANDROID
+#ifndef BASE_BROWSER_VERSION
   manages PHWInference;
-#endif  // !ANDROID
+#endif  // !BASE_BROWSER_VERSION
 
 parent:
   async InitCrashReporter(CrashReporterInitArgs aInitArgs);
