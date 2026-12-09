@@ -40,17 +40,18 @@ class TestTorProjectArtifacts(TestCase):
             "find_artifact_urls",
             return_value=[f"{BASE_URL}/target.tar.xz", f"{BASE_URL}/target.zip"],
         ), mock.patch.object(
-            self.artifacts, "install_from_url", return_value=0
-        ) as install_from_url:
+            self.artifacts, "install_from_urls", return_value=0
+        ) as install_from_urls:
             self.assertEqual(
                 self.artifacts.install_from_tor_project_artifacts("dist"), 0
             )
 
         self.assertEqual(
-            install_from_url.call_args_list,
+            install_from_urls.call_args_list,
             [
-                mock.call(f"{BASE_URL}/target.tar.xz", "dist"),
-                mock.call(f"{BASE_URL}/target.zip", "dist"),
+                mock.call(
+                    [f"{BASE_URL}/target.tar.xz", f"{BASE_URL}/target.zip"], "dist"
+                ),
             ],
         )
 
@@ -60,20 +61,20 @@ class TestTorProjectArtifacts(TestCase):
             "find_artifact_urls",
             return_value=[f"{BASE_URL}/a.tar.xz", f"{BASE_URL}/b.tar.xz"],
         ), mock.patch.object(
-            self.artifacts, "install_from_url", return_value=1
-        ) as install_from_url:
+            self.artifacts, "install_from_urls", return_value=1
+        ) as install_from_urls:
             self.assertEqual(
                 self.artifacts.install_from_tor_project_artifacts("dist"), 1
             )
-        self.assertEqual(install_from_url.call_count, 1)
+        self.assertEqual(install_from_urls.call_count, 1)
 
     def test_install_from_tor_project_artifacts_no_artifacts(self):
         with mock.patch.object(
             tbbutils, "find_artifact_urls", return_value=[]
-        ), mock.patch.object(self.artifacts, "install_from_url") as install_from_url:
+        ), mock.patch.object(self.artifacts, "install_from_urls") as install_from_urls:
             with self.assertRaises(ValueError):
                 self.artifacts.install_from_tor_project_artifacts("dist")
-        install_from_url.assert_not_called()
+        install_from_urls.assert_not_called()
 
 
 if __name__ == "__main__":

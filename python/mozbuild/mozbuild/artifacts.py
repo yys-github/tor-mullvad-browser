@@ -1994,17 +1994,7 @@ https://firefox-source-docs.mozilla.org/contributing/vcs/mercurial_bundles.html
         urls = tbbutils.find_artifact_urls(self._job, version, self._artifact_job)
         if not urls:
             raise ValueError(f"Unable to fetch list of artifacts for job {self._job}")
-        for url in urls:
-            self.log(
-                logging.INFO,
-                "artifact",
-                {"url": url},
-                "Installing Tor Project artifact from {url}",
-            )
-            if self.install_from_url(url, distdir):
-                return 1
-
-        return 0
+        return self.install_from_urls(urls, distdir)
 
     def install_from_recent(self, distdir):
         hg_pushheads = self._find_pushheads()
