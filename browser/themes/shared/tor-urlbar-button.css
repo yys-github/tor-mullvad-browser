@@ -43,6 +43,7 @@
 
     :where(#urlbar[focused]) & {
       background-color: var(--urlbar-box-background-color-focus);
+      color: var(--urlbar-box-text-color-focus);
     }
 
     &:focus-visible {
