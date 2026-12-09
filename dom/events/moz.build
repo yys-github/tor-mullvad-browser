@@ -101,7 +101,10 @@ EXPORTS.mozilla.dom += [
     "XULCommandEvent.h",
 ]
 
-# Exclude SpeechRecognitionErrorEvent. tor-browser#44045.
+# The speech recognition backend isn't built on Android; see
+# dom/media/webspeech/moz.build.
+if CONFIG["MOZ_WEBSPEECH"] and CONFIG["MOZ_WIDGET_TOOLKIT"] != "android":
+    EXPORTS.mozilla.dom += ["SpeechRecognitionErrorEvent.h"]
 
 UNIFIED_SOURCES += [
     "AnimationEvent.cpp",
