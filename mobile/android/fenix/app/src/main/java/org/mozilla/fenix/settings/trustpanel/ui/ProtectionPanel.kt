@@ -61,7 +61,7 @@ import org.mozilla.fenix.theme.FirefoxTheme
 
 import androidx.compose.foundation.background
 import mozilla.components.compose.base.theme.Theme
-import org.json.JSONArray
+import org.json.JSONObject
 
 private const val DROPDOWN_TEXT_WIDTH_FRACTION = 0.5f
 
@@ -88,7 +88,7 @@ internal fun ProtectionPanel(
     onViewQWACClick: () -> Unit,
     onIPProtectionToggle: () -> Unit,
     onIPProtectionNavigate: () -> Unit,
-    circuitsInfo: Circuits?,
+    circuitsInfo: CircuitsInfo?,
     onNewCircuitClick: () -> Unit,
     onConnectionSettingsClick: () -> Unit,
 ) {
@@ -127,8 +127,8 @@ internal fun ProtectionPanel(
         if (!isLocalPdf) {
             CircuitDisplay(
                 modifier = Modifier.background(color = MaterialTheme.colorScheme.surfaceBright),
-                circuitsInfo,
-                websiteInfoState.websiteUrl,
+                circuits = circuitsInfo?.circuits,
+                websiteUrl = circuitsInfo?.domain ?: websiteInfoState.websiteUrl.removePrefix("https://"),
                 onNewCircuitClick,
             )
         }
@@ -487,7 +487,7 @@ private fun ProtectionPanelPreview(
                 onViewQWACClick = {},
                 onIPProtectionToggle = {},
                 onIPProtectionNavigate = {},
-                circuitsInfo = Circuits(JSONArray("[]")),
+                circuitsInfo = CircuitsInfo(JSONObject("{}")),
                 onNewCircuitClick = {},
                 onConnectionSettingsClick = {},
             )

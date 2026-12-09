@@ -388,7 +388,7 @@ class TrustPanelFragment : BottomSheetDialogFragment() {
                                     )
                                     store.dispatch(TrustPanelAction.Navigate.IPProtectionSettings)
                                 },
-                                circuitsInfo = circuitDisplayViewModel.circuitsStateFlow.collectAsState().value,
+                                circuitsInfo = circuitDisplayViewModel.circuitsInfoStateFlow.collectAsState().value,
                                 onNewCircuitClick = {
                                     components.core.store.state.selectedTab?.let {
                                         (it.engineState.engineSession as GeckoEngineSession).newTorCircuit()

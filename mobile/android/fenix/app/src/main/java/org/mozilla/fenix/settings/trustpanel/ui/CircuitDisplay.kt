@@ -41,7 +41,6 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import mozilla.components.compose.base.button.IconButton
 import mozilla.components.compose.base.button.TextButton
 import mozilla.components.compose.base.theme.Theme
 import mozilla.components.support.ktx.kotlin.isOnionUrl
@@ -54,7 +53,7 @@ import org.mozilla.fenix.theme.FirefoxTheme
 @Composable
 fun CircuitDisplay(
     modifier: Modifier,
-    circuitsInfo: Circuits?,
+    circuits: Circuits?,
     websiteUrl: String,
     onNewCircuitClick: () -> Unit,
 ) {
@@ -80,11 +79,11 @@ fun CircuitDisplay(
                             modifier = Modifier.align(Alignment.CenterVertically),
                         )
                         Spacer(Modifier.size(8.dp))
-                        if (circuitsInfo?.first == null && circuitsInfo?.second == null) {
+                        if (circuits?.first == null && circuits?.second == null) {
                             PathButton(stringResource(R.string.no_path))
-                        } else if (circuitsInfo.multipleEntryNodes() || circuitsInfo.multipleMiddleNodes()) {
+                        } else if (circuits.multipleEntryNodes() || circuits.multipleMiddleNodes()) {
                             PathButton(stringResource(R.string.multi_path))
-                        } else if (!circuitsInfo.multipleEntryNodes() || !circuitsInfo.multipleMiddleNodes()) {
+                        } else if (!circuits.multipleEntryNodes() || !circuits.multipleMiddleNodes()) {
                             PathButton(stringResource(R.string.single_path))
                         }
                     }
@@ -103,22 +102,13 @@ fun CircuitDisplay(
                             ),
                     )
                 }
-                IconButton(
-                    onClick = { /* TODO add in circuit display part 2 tb#44637 */ },
-                    contentDescription = null,
-                ) {
-                    Image(
-                        painter = painterResource(mozilla.components.ui.icons.R.drawable.mozac_ic_chevron_right_24),
-                        contentDescription = null,
-                    )
-                }
             }
 
             HorizontalDivider(Modifier, 2.dp, NovaColors.VioletDesaturated90)
 
             Spacer(Modifier.size(10.dp))
 
-            CircuitList(circuitsInfo, websiteUrl)
+            CircuitList(circuits, websiteUrl)
 
             NewCircuitButton(onNewCircuitClick)
 
@@ -172,7 +162,7 @@ private fun ColumnScope.NewCircuitButton(onNewCircuitClick: () -> Unit) {
 
 @Composable
 private fun CircuitList(
-    circuitsInfo: Circuits?,
+    circuits: Circuits?,
     websiteUrl: String,
     paddingValues: PaddingValues =
         PaddingValues(
@@ -181,7 +171,7 @@ private fun CircuitList(
         ),
 ) {
     Spacer(Modifier.size(6.dp))
-    if (circuitsInfo?.first == null && circuitsInfo?.second == null) {
+    if (circuits?.first == null && circuits?.second == null) {
         return
     }
     Column(
@@ -211,12 +201,12 @@ private fun CircuitList(
             firstNode = true,
         )
 
-        if (circuitsInfo.multipleEntryNodes()) {
+        if (circuits.multipleEntryNodes()) {
             HopDiverging()
         }
 
         val entryRelayTitle: String =
-            if (circuitsInfo.first?.entryRelay?.isBridge == true || circuitsInfo.second?.entryRelay?.isBridge == true) {
+            if (circuits.first?.entryRelay?.isBridge == true || circuits.second?.entryRelay?.isBridge == true) {
                 stringResource(R.string.entry_relay_bridge)
             } else {
                 stringResource(R.string.entry_relay_guard)
@@ -226,12 +216,12 @@ private fun CircuitList(
             headlineTextStyle = headlineTextStyle,
             description = stringResource(R.string.your_entrance_to_the_tor_network),
             descriptionTextStyle = descriptionTextStyle,
-            relayInfo = circuitsInfo.getEntryRelayInfo(),
+            relayInfo = circuits.getEntryRelayInfo(),
             onClick = { /* TODO Navigate to Entry relays info screen */ },
         )
-        if (circuitsInfo.multipleEntryNodes() && !circuitsInfo.multipleMiddleNodes()) {
+        if (circuits.multipleEntryNodes() && !circuits.multipleMiddleNodes()) {
             HopConverging()
-        } else if (!circuitsInfo.multipleEntryNodes() && circuitsInfo.multipleMiddleNodes()) {
+        } else if (!circuits.multipleEntryNodes() && circuits.multipleMiddleNodes()) {
             HopDiverging()
         }
         CircuitNode(
@@ -239,10 +229,10 @@ private fun CircuitList(
             headlineTextStyle = headlineTextStyle,
             description = stringResource(R.string.adds_an_extra_layer_of_privacy),
             descriptionTextStyle = descriptionTextStyle,
-            relayInfo = circuitsInfo.getMiddleRelayInfo(),
+            relayInfo = circuits.getMiddleRelayInfo(),
             onClick = { /* TODO Navigate to middle relays info screen */ },
         )
-        if (circuitsInfo.multipleMiddleNodes()) {
+        if (circuits.multipleMiddleNodes()) {
             HopConverging()
         }
         val exitRelayTitle: String =
@@ -262,7 +252,7 @@ private fun CircuitList(
             headlineTextStyle = headlineTextStyle,
             description = exitRelayDescription,
             descriptionTextStyle = descriptionTextStyle,
-            relayInfo = Pair(circuitsInfo.getExitRelayInfo(), null), // There is only ever one exit relay
+            relayInfo = Pair(circuits.getExitRelayInfo(), null), // There is only ever one exit relay
             onClick = { /* TODO Navigate to exit relay info screen */ },
         )
 
@@ -415,7 +405,15 @@ private fun CircuitNode(
     onClick: () -> Unit = {},
 ) {
     Row(
-        modifier = Modifier.height(IntrinsicSize.Max).fillMaxWidth(),
+        modifier =
+            Modifier.height(IntrinsicSize.Max)
+                .fillMaxWidth()
+                .clickable(
+                    enabled = !firstNode, // only "this browser" node should not be clickable
+                    onClickLabel = stringResource(R.string.circuit_display_learn_more_a11y),
+                    role = Role.Button,
+                    onClick = onClick,
+                ),
     ) {
         PainterLine(resolveIcon(relayInfo?.first), firstNode = firstNode, lastNode = lastNode)
         Spacer(Modifier.size(4.dp))
@@ -504,13 +502,13 @@ private fun PainterLine(
 @Preview
 @Composable
 fun CircuitDisplayPreview(
-    @PreviewParameter(CircuitDisplayPreviewParameter::class) circuitsInfo: Pair<Circuits, String>,
+    @PreviewParameter(CircuitDisplayPreviewParameter::class) circuitsInfo: CircuitsInfo?,
 ) {
     FirefoxTheme(theme = Theme.Private) {
         CircuitDisplay(
             modifier = Modifier.background(color = MaterialTheme.colorScheme.surfaceBright),
-            circuitsInfo = circuitsInfo.first,
-            websiteUrl = circuitsInfo.second,
+            circuits = circuitsInfo?.circuits,
+            websiteUrl = circuitsInfo?.domain ?: "null domain", // normally we fall back to the firefox provided url, but that is not available in this case and we are not testing it
             onNewCircuitClick = {},
         )
     }

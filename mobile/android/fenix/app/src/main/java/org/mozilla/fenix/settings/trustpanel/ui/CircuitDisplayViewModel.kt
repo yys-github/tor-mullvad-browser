@@ -19,7 +19,9 @@ class CircuitDisplayViewModel(application: Application) :
     private val selectedTab = components.core.store.state.selectedTab
     private val torAndroidIntegration = components.core.geckoRuntime.torIntegrationController
 
-    val circuitsStateFlow: MutableStateFlow<Circuits?> by lazy {
+    val TAG = "CircuitDisplayViewModel"
+
+    val circuitsInfoStateFlow: MutableStateFlow<CircuitsInfo?> by lazy {
         MutableStateFlow(null)
     }
 
@@ -41,11 +43,12 @@ class CircuitDisplayViewModel(application: Application) :
     fun processCircuitData(torCircuitGeckoResult: GeckoResult<JSONObject?>) {
         torCircuitGeckoResult.then { circuitDataJsonObject ->
             if (circuitDataJsonObject == null) {
-                circuitsStateFlow.value = null
-                Log.d("CircuitDisplayViewModel", "circuit data fetched, was null")
+                circuitsInfoStateFlow.value = null
+                Log.d(TAG, "circuit data fetched, was null")
             } else {
-                circuitsStateFlow.value = Circuits(circuitDataJsonObject.getJSONArray("circuits"))
-                Log.d("CircuitDisplayViewModel", circuitDataJsonObject.getJSONArray("circuits").toString())
+                circuitsInfoStateFlow.value = CircuitsInfo(circuitDataJsonObject)
+                Log.d(TAG, circuitsInfoStateFlow.value.toString())
+                Log.d(TAG, circuitDataJsonObject.toString())
             }
             return@then GeckoResult<Void?>()
         }
@@ -111,10 +114,10 @@ data class Circuit(val entryRelay: Relay, val middleRelay: Relay, val exitRelay:
 
 data class Circuits(val first: Circuit?, val second: Circuit?) {
     constructor(
-        circuitsJsonArray: JSONArray,
+        circuitsJsonArray: JSONArray?,
     ) : this(
-        first = if (circuitsJsonArray.length() > 0) Circuit(circuitsJsonArray.getJSONArray(0)) else null,
-        second = if (circuitsJsonArray.length() > 1) Circuit(circuitsJsonArray.getJSONArray(1)) else null,
+        first = circuitsJsonArray?.length()?.let { if (it > 0) Circuit(circuitsJsonArray.getJSONArray(0)) else null },
+        second = circuitsJsonArray?.length()?.let { if (it > 1) Circuit(circuitsJsonArray.getJSONArray(1)) else null },
     )
 
     fun multipleEntryNodes(): Boolean {
@@ -143,3 +146,15 @@ data class Circuits(val first: Circuit?, val second: Circuit?) {
         return first?.exitRelay
     }
 }
+
+data class CircuitsInfo(val domain: String?, val circuits: Circuits?) {
+    constructor(
+        circuitsInfoJSONObject: JSONObject?
+    ) : this (
+        domain = circuitsInfoJSONObject?.tryGetString("domain"),
+        circuits = Circuits(circuitsInfoJSONObject?.tryGetJSONArray("circuits"))
+    )
+}
+
+// Follows the pattern of other tryGet() functions in JSONObject.kt
+fun JSONObject.tryGetJSONArray(string: String): JSONArray? = if (isNull(string)) null else getJSONArray(string)

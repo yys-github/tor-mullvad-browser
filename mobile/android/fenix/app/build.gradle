@@ -739,6 +739,10 @@ dependencies {
 
     // Tor Expert Bundle
     implementation files(gradle.mozconfig.substs.TOR_EXPERT_BUNDLE_AAR)
+
+    // Needed for org.json.JSONObject and JSONArray to work in unit tests. Taken from
+    // https://stackoverflow.com/questions/32385092/why-is-my-jsonobject-related-unit-test-failing
+    testImplementation libs.json
 }
 
 protobuf {
