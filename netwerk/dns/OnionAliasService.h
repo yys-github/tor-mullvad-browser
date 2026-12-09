@@ -2,11 +2,10 @@
 #define OnionAliasService_h_
 
 #include "IOnionAliasService.h"
-
+#include "ScopedNSSTypes.h"
 #include "mozilla/RWLock.h"
 #include "nsClassHashtable.h"
 #include "nsHashKeys.h"
-#include "ScopedNSSTypes.h"
 
 namespace torproject {
 
