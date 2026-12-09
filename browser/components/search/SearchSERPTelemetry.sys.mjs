@@ -2,6 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
 import { XPCOMUtils } from "resource://gre/modules/XPCOMUtils.sys.mjs";
 
 const lazy = XPCOMUtils.declareLazy({
@@ -409,9 +410,15 @@ class TelemetryHandler {
    *   Resolves once initialization has completed.
    */
   init() {
+    this.#initPromise ??= this.#init();
+    return this.#initPromise;
   }
 
   async #init() {
+    if (AppConstants.BASE_BROWSER_VERSION) {
+      return;
+    }
+
     this._telemetrySettings = lazy.RemoteSettings(TELEMETRY_SETTINGS_KEY);
     let rawProviderInfo = [];
     try {
