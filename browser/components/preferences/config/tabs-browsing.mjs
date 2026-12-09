@@ -517,8 +517,8 @@ Preferences.addSetting({
     recordHighlightToSearchToggle("ai", checked);
     onHighlightToSearchActionChange(checked);
   },
-  getControlConfig(config, { chatbotProvider }) {
-    const provider = lazy.GenAI?.chatProviders.get(chatbotProvider.value)?.name;
+  getControlConfig(config) {
+    const provider = null;
     return provider
       ? {
           ...config,

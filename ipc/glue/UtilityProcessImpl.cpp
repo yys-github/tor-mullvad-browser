@@ -12,7 +12,7 @@
 #if defined(XP_WIN) && defined(MOZ_SANDBOX)
 #  include "mozilla/CpuInfo.h"
 #  ifndef BASE_BROWSER_VERSION
-#  include "mozilla/llama/LlamaRuntimeLinker.h"
+#    include "mozilla/llama/LlamaRuntimeLinker.h"
 #  endif !BASE_BROWSER_VERSION
 #  include "mozilla/sandboxTarget.h"
 #  include "WMF.h"
@@ -108,11 +108,11 @@ bool UtilityProcessImpl::Init(int aArgc, char* aArgv[]) {
     UtilityMediaServiceParent::WMFPreloadForSandbox();
   }
 
-# ifndef BASE_BROWSER_VERSION
+#  ifndef BASE_BROWSER_VERSION
   if (*sandboxingKind == SandboxingKind::HW_INFERENCE) {
     mozilla::llama::LlamaRuntimeLinker::Init();
   }
-# endif // !BASE_BROWSER_VERSION
+#  endif  // !BASE_BROWSER_VERSION
 
   // Go for it
   mozilla::SandboxTarget::Instance()->StartSandbox();
