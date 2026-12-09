@@ -81,7 +81,7 @@ mod tests {
             false,
         )
         .is_ok());
-            assert!(onion_auth_add(
+        assert!(onion_auth_add(
             HSAddress::from_str("pg6mmjiyjmcrsslvykfwnntlaru7p5svn6y2ymmju6nubxndf4pscryd")
                 .unwrap(),
             b"SGVsbG8sIHdvcmxkIQo",
