@@ -254,12 +254,7 @@ mod tests {
     #[test]
     fn only_end_line() {
         assert_matches!(
-            parse_get_info(
-                "test",
-                &identity_converter,
-                make_reply(b"250 OK\r\n")
-            )
-            .unwrap_err(),
+            parse_get_info("test", &identity_converter, make_reply(b"250 OK\r\n")).unwrap_err(),
             ControllerError::KeyNotFound(_)
         );
     }

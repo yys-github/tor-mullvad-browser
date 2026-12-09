@@ -8,9 +8,7 @@ use nserror::{NS_ERROR_NOT_IMPLEMENTED, NS_OK};
 use nsstring::{nsACString, nsCString};
 use std::cell::RefCell;
 use thin_vec::ThinVec;
-use xpcom::interfaces::{
-    nsIRunnable, torITorProxySettings, torITorReplyCallback,
-};
+use xpcom::interfaces::{nsIRunnable, torITorProxySettings, torITorReplyCallback};
 use xpcom::RefPtr;
 
 // Actually used, but the compiler does not detect it.
