@@ -14,7 +14,7 @@
         -->
         <activity
             android:name=".IntentReceiverActivity"
-            android:exported="true">
+            android:exported="false">
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
