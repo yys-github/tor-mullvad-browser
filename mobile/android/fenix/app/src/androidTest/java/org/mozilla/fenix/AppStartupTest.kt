@@ -1,14 +1,17 @@
-package org.mozilla.fenix.torbrowser
+package org.mozilla.fenix
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
+import mozilla.components.support.android.test.TorBrowserTest
+import org.mozilla.fenix.helpers.HomeActivityScenarioRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
+@TorBrowserTest
 @RunWith(AndroidJUnit4::class)
 class LaunchTest {
 
