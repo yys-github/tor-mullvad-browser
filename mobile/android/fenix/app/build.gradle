@@ -766,6 +766,7 @@ protobuf {
 // When the list is empty, unit tests are neither compiled nor run.
 def enabledUnitTests = [
     'org/mozilla/fenix/torbrowser/**',
+    'org/mozilla/fenix/About*',
 ]
 def unitTestHelpers = [
     'org/mozilla/fenix/helpers/**',

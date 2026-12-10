@@ -319,4 +319,34 @@ class AboutHomeBindingTest {
 
             verify(exactly = 0) { navController.navigate(NavGraphDirections.actionGlobalHome()) }
         }
+
+    @Test
+    fun `GIVEN the bootstrap screen is currently shown WHEN URL is updated to ABOUT_HOME_URL THEN do not navigate to the homepage`() =
+        runTest(testDispatcher) {
+            val mockDestination: NavDestination = mockk()
+            every { mockDestination.id } returns R.id.torConnectionAssistFragment
+            every { navController.currentDestination } returns mockDestination
+
+            val binding =
+                AboutHomeBinding(
+                    browserStore = browserStore,
+                    navController = navController,
+                    mainDispatcher = testDispatcher,
+                )
+
+            binding.start()
+
+            browserStore.dispatch(
+                ContentAction.UpdateUrlAction(
+                    sessionId = tabId,
+                    url = ABOUT_HOME_URL,
+                )
+            )
+
+            testDispatcher.scheduler.advanceUntilIdle()
+
+            assertEquals(ABOUT_HOME_URL, tab.content.url)
+
+            verify(exactly = 0) { navController.navigate(NavGraphDirections.actionGlobalHome()) }
+        }
 }
