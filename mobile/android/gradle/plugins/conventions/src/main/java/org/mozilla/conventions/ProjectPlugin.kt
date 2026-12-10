@@ -81,6 +81,7 @@ class ProjectPlugin : Plugin<Project> {
         configurePackagingResourcesExcludes(project)
         registerPrintVariantsTask(project)
         configureNativeLibsForTests(project, substs)
+        configureTorTests(project)
     }
 
     // Initialize the project buildDir to be in ${topobjdir} to follow

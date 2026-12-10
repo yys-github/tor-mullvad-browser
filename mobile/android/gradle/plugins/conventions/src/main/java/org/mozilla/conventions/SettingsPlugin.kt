@@ -48,6 +48,7 @@ abstract class SettingsPlugin : Plugin<Settings> {
         )
 
         loadBuildConfig(settings)
+        includeTorBrowserProject(settings)
 
         settings.gradle.settingsEvaluated {
             configureAutoPublish(settings)

@@ -2,14 +2,5 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
-package org.mozilla.fenix.torbrowser
-
-import org.junit.Assert.assertEquals
-import org.junit.Test
-
-class SanityTest {
-    @Test
-    fun `one plus one is two`() {
-        assertEquals(2, 1 + 1)
-    }
-}
+// The :tor-browser project holds Tor Browser specific tasks. It is included in every
+// Android build, and its tasks are registered by the conventions plugin (see TorTestsHelper.kt).
