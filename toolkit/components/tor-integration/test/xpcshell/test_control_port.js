@@ -410,9 +410,13 @@ add_task(async function test_socks_listeners() {
     // Unix sockets
     server.listeners = ['"unix:/run/user/1000/Tor/socks.socket"'];
     listeners = await client.getSocksListeners();
-    Assert.deepEqual(listeners, [
-      { ipcPath: "/run/user/1000/Tor/socks.socket" },
-    ]);
+    if (Services.appinfo.OS !== "WINNT") {
+      Assert.deepEqual(listeners, [
+        { ipcPath: "/run/user/1000/Tor/socks.socket" },
+      ]);
+    } else {
+      Assert.deepEqual(listeners, []);
+    }
 
     // Multiple
     server.listeners = ['"127.0.0.1:9050"', '"127.0.0.1:9150"'];
