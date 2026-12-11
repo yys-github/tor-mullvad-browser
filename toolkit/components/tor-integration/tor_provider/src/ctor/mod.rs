@@ -7,11 +7,13 @@ mod control_port;
 mod controller;
 mod gateway;
 mod process;
+mod provider;
 mod reply_parser;
 mod settings;
 
 pub use control_port::{ControlPort, ControlSocket, ControlSocketError};
 pub use controller::*;
 pub use gateway::*;
+pub use provider::*;
 pub use reply_parser::{ReplyDispatcher, ReplyError};
 pub use settings::*;
