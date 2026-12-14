@@ -21,7 +21,9 @@
 #include "mozilla/layers/RemoteTextureHostWrapper.h"
 #include "mozilla/layers/TextureClientSharedSurface.h"
 #include "mozilla/layers/WebRenderTextureHost.h"
-#include "mozilla/webgpu/SharedTexture.h"
+#ifdef MOZ_WEBGPU
+#  include "mozilla/webgpu/SharedTexture.h"
+#endif
 #include "mozilla/webrender/RenderThread.h"
 
 namespace mozilla::layers {
@@ -30,7 +32,9 @@ void SharedResourceWrapper::ClearTextureHost() {
   if (mTag == Tag::SharedSurface) {
     mSharedSurface->ClearTextureHost();
   } else if (mTag == Tag::SharedTexture) {
+#ifdef MOZ_WEBGPU
     mSharedTexture->ClearTextureHost();
+#endif
   }
 }
 
@@ -191,6 +195,7 @@ void RemoteTextureOwnerClient::PushTexture(
       SharedResourceWrapper::SharedSurface(aSharedSurface));
 }
 
+#ifdef MOZ_WEBGPU
 void RemoteTextureOwnerClient::PushTexture(
     const RemoteTextureId aTextureId, const RemoteTextureOwnerId aOwnerId,
     const std::shared_ptr<webgpu::SharedTexture>& aSharedTexture,
@@ -229,6 +234,7 @@ void RemoteTextureOwnerClient::PushTexture(
       aTextureId, aOwnerId, mForPid, std::move(textureData), textureHost,
       SharedResourceWrapper::SharedTexture(aSharedTexture));
 }
+#endif
 
 void RemoteTextureOwnerClient::PushDummyTexture(
     const RemoteTextureId aTextureId, const RemoteTextureOwnerId aOwnerId) {
@@ -578,6 +584,7 @@ void RemoteTextureMap::GetLatestBufferSnapshot(
   }
 
   if (sharedTexture) {
+#ifdef MOZ_WEBGPU
     const auto src_size = sharedTexture->GetSize();
     // The size of the shared texture should match `textureHost->GetSize()`.
     // We already checked above that `textureHost->GetSize()` matches
@@ -585,6 +592,7 @@ void RemoteTextureMap::GetLatestBufferSnapshot(
     MOZ_RELEASE_ASSERT(src_size == aDestSize);
 
     sharedTexture->GetSnapshot(aDestShmem, aDestStride);
+#endif
   } else if (auto* bufferTextureHost = textureHostRef->AsBufferTextureHost()) {
     const auto src_size = bufferTextureHost->GetSize();
     // We already checked above that `textureHost->GetSize()` matches

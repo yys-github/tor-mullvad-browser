@@ -32,3 +32,5 @@ imply_option("--enable-default-browser-agent", False, when=target_is_windows)
 
 # tor-browser#44045: Not supported, as it requires other ML files.
 imply_option("--enable-webspeech", False)
+
+imply_option("--enable-webgpu", False, when=target_is_android)
