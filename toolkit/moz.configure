@@ -3082,6 +3082,15 @@ def glean_android(target):
 set_config("MOZ_GLEAN_ANDROID", True, when=glean_android)
 set_define("MOZ_GLEAN_ANDROID", True, when=glean_android)
 
+option(
+    "--enable-glean-noop",
+    default=True,
+    help="{Replace|Do not replace} the generated Glean metrics with no-op stubs",
+)
+
+set_config("MOZ_GLEAN_NOOP", True, when="--enable-glean-noop")
+set_define("MOZ_GLEAN_NOOP", True, when="--enable-glean-noop")
+
 
 # dump_syms
 # ==============================================================
