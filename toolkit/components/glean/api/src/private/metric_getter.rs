@@ -770,6 +770,11 @@ impl BaseMetricId {
                 .unwrap_or("id not found"),
         )
     }
+    #[cfg(feature = "noop")]
+    pub(crate) fn lookup_canonical_metric_name(&self) -> Option<&'static str> {
+        None
+    }
+    #[cfg(not(feature = "noop"))]
     pub(crate) fn lookup_canonical_metric_name(&self) -> Option<&'static str> {
         #[allow(unused)]
         use std::ffi::{c_char, CStr};
