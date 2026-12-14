@@ -1258,6 +1258,23 @@ set_config("MOZ_WEBSPEECH", webspeech)
 set_define("MOZ_WEBSPEECH", webspeech)
 
 
+# WebGPU
+# ==============================================================
+option("--disable-webgpu", help="Disable support for WebGPU")
+
+
+@depends("--disable-webgpu", target)
+def webgpu(value, target):
+    if value:
+        return True
+    if target.os != "Android":
+        die("--disable-webgpu is only supported on Android")
+
+
+set_config("MOZ_WEBGPU", webgpu)
+set_define("MOZ_WEBGPU", webgpu)
+
+
 # Graphics
 # ==============================================================
 set_config(

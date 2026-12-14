@@ -419,8 +419,11 @@ GENERATED_WEBIDL_FILES = [
 ]
 
 PREPROCESSED_WEBIDL_FILES = [
+    "Navigator.webidl",
     "Node.webidl",
+    "OffscreenCanvas.webidl",
     "Window.webidl",
+    "WorkerNavigator.webidl",
 ]
 
 WEBIDL_FILES = [
@@ -842,7 +845,6 @@ WEBIDL_FILES = [
     "NavigationPrecommitController.webidl",
     "NavigationPreloadManager.webidl",
     "NavigationTransition.webidl",
-    "Navigator.webidl",
     "NetErrorInfo.webidl",
     "NetworkInformation.webidl",
     "NetworkOptions.webidl",
@@ -854,7 +856,6 @@ WEBIDL_FILES = [
     "NotificationEvent.webidl",
     "NotifyPaintEvent.webidl",
     "OfflineAudioContext.webidl",
-    "OffscreenCanvas.webidl",
     "OffscreenCanvasRenderingContext2D.webidl",
     "ONNX.webidl",
     "OscillatorNode.webidl",
@@ -1114,7 +1115,6 @@ WEBIDL_FILES = [
     "WebAuthentication.webidl",
     "WebGL2RenderingContext.webidl",
     "WebGLRenderingContext.webidl",
-    "WebGPU.webidl",
     "WebSocket.webidl",
     "WebTaskScheduling.webidl",
     "WebTransport.webidl",
@@ -1130,7 +1130,6 @@ WEBIDL_FILES = [
     "WorkerDebuggerGlobalScope.webidl",
     "WorkerGlobalScope.webidl",
     "WorkerLocation.webidl",
-    "WorkerNavigator.webidl",
     "WorkerTestUtils.webidl",
     "Worklet.webidl",
     "WorkletGlobalScope.webidl",
@@ -1259,7 +1258,6 @@ GENERATED_EVENTS_WEBIDL_FILES = [
     "GamepadAxisMoveEvent.webidl",
     "GamepadButtonEvent.webidl",
     "GamepadEvent.webidl",
-    "GPUUncapturedErrorEvent.webidl",
     "HashChangeEvent.webidl",
     "ImageCaptureErrorEvent.webidl",
     "MediaQueryListEvent.webidl",
@@ -1307,6 +1305,14 @@ if CONFIG["MOZ_WEBRTC"]:
         "RTCPeerConnectionIceEvent.webidl",
         "RTCTrackEvent.webidl",
         "RTCTransformEvent.webidl",
+    ]
+
+if CONFIG["MOZ_WEBGPU"]:
+    WEBIDL_FILES += [
+        "WebGPU.webidl",
+    ]
+    GENERATED_EVENTS_WEBIDL_FILES += [
+        "GPUUncapturedErrorEvent.webidl",
     ]
 
 if CONFIG["MOZ_WEBSPEECH"]:

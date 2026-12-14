@@ -16,7 +16,9 @@
 #include "mozilla/layers/RenderRootStateManager.h"
 #include "mozilla/layers/WebRenderBridgeChild.h"
 #include "mozilla/layers/WebRenderCanvasRenderer.h"
-#include "mozilla/webgpu/CanvasContext.h"
+#ifdef MOZ_WEBGPU
+#  include "mozilla/webgpu/CanvasContext.h"
+#endif
 #include "nsDisplayList.h"
 #include "nsLayoutUtils.h"
 #include "nsStyleUtil.h"

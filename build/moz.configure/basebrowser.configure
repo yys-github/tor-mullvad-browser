@@ -29,3 +29,5 @@ imply_option("--enable-update-agent", False, when=target_is_windows | target_is_
 imply_option("--enable-bits-download", False, when=target_is_windows)
 imply_option("--enable-maintenance-service", False, when=target_is_windows)
 imply_option("--enable-default-browser-agent", False, when=target_is_windows)
+
+imply_option("--enable-webgpu", False, when=target_is_android)
