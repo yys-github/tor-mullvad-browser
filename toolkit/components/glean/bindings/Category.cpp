@@ -8,6 +8,9 @@
 #include "mozilla/glean/bindings/Category.h"
 #include "mozilla/glean/bindings/GleanJSMetricsLookup.h"
 #include "mozilla/glean/bindings/jog/JOG.h"
+#ifdef MOZ_GLEAN_NOOP
+#  include "mozilla/dom/GleanNoopMetric.h"
+#endif
 
 namespace mozilla::glean {
 
@@ -29,6 +32,10 @@ already_AddRefed<GleanMetric> Category::NamedGetter(const nsAString& aName,
                                                     bool& aFound) {
   MOZ_ASSERT(IsCamelCase(aName), "NamedGetter expects CamelCase");
 
+#ifdef MOZ_GLEAN_NOOP
+  aFound = true;
+  return MakeAndAddRef<dom::GleanNoopMetric>(mParent);
+#else
   aFound = false;
 
   nsCString metricName;
@@ -48,11 +55,13 @@ already_AddRefed<GleanMetric> Category::NamedGetter(const nsAString& aName,
 
   aFound = true;  // Should always be true (MOZ_ASSERT_UNREACHABLE-guarded).
   return NewMetricFromId(metricIdx.value(), mParent);
+#endif
 }
 
 bool Category::NameIsEnumerable(const nsAString& aName) { return false; }
 
 void Category::GetSupportedNames(nsTArray<nsString>& aNames) {
+#ifndef MOZ_GLEAN_NOOP
   JOG::GetMetricNames(mName, aNames);
   if (!JOG::AreRuntimeMetricsComprehensive()) {
     for (metric_entry_t entry : sMetricByNameLookupEntries) {
@@ -71,6 +80,7 @@ void Category::GetSupportedNames(nsTArray<nsString>& aNames) {
       }
     }
   }
+#endif
 }
 
 }  // namespace mozilla::glean
