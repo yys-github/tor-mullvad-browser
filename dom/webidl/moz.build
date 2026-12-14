@@ -1150,6 +1150,11 @@ WEBIDL_FILES = [
     "XSLTProcessor.webidl",
 ]
 
+if CONFIG["MOZ_GLEAN_NOOP"]:
+    WEBIDL_FILES += [
+        "GleanNoop.webidl",
+    ]
+
 if CONFIG["MOZ_WEBRTC"]:
     WEBIDL_FILES += [
         "PeerConnectionImpl.webidl",

@@ -67,6 +67,10 @@ already_AddRefed<Category> Glean::NamedGetter(const nsAString& aName,
   MOZ_ASSERT(NS_IsMainThread());
   MOZ_ASSERT(IsCamelCase(aName), "NamedGetter expects CamelCase");
 
+#ifdef MOZ_GLEAN_NOOP
+  aFound = true;
+  return MakeAndAddRef<Category>(NS_ConvertUTF16toUTF8(aName), mParent);
+#else
   JOG::EnsureRuntimeMetricsRegistered();
 
   NS_ConvertUTF16toUTF8 categoryName(aName);
@@ -92,11 +96,13 @@ already_AddRefed<Category> Glean::NamedGetter(const nsAString& aName,
   aFound = true;
   nsDependentCString name(GetCategoryName(categoryIdx.value()));
   return MakeAndAddRef<Category>(std::move(name), mParent);
+#endif
 }
 
 bool Glean::NameIsEnumerable(const nsAString& aName) { return false; }
 
 void Glean::GetSupportedNames(nsTArray<nsString>& aNames) {
+#ifndef MOZ_GLEAN_NOOP
   JOG::GetCategoryNames(aNames);
   if (!JOG::AreRuntimeMetricsComprehensive()) {
     for (category_entry_t entry : sCategoryByNameLookupEntries) {
@@ -104,6 +110,7 @@ void Glean::GetSupportedNames(nsTArray<nsString>& aNames) {
       aNames.AppendElement()->AssignASCII(categoryName);
     }
   }
+#endif
 }
 
 // static

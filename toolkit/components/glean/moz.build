@@ -80,6 +80,14 @@ UNIFIED_SOURCES += [
     "ipc/Support.cpp",
 ]
 
+if CONFIG["MOZ_GLEAN_NOOP"]:
+    EXPORTS.mozilla.dom += [
+        "bindings/noop/GleanNoopMetric.h",
+    ]
+    UNIFIED_SOURCES += [
+        "bindings/noop/GleanNoopMetric.cpp",
+    ]
+
 SOURCES += [
     "!EventGIFFTMap.cpp",
     "!GleanJSMetricsLookup.cpp",
