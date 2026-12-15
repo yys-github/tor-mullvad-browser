@@ -106,9 +106,9 @@ def has_structure(all_objs) -> bool:
 
 
 @functools.cache
-def get_metrics_template(get_metric_id, noop):
+def get_metrics_template(get_metric_id):
     return util.get_jinja2_template(
-        "noop/cpp.jinja2" if noop else "cpp.jinja2",
+        "cpp.jinja2",
         filters=(
             ("snake_case", lambda value: value.replace(".", "_").replace("-", "_")),
             ("type_name", type_name),
@@ -121,7 +121,7 @@ def get_metrics_template(get_metric_id, noop):
     )
 
 
-def output_cpp(objs, output_fd, options={}, noop=False):
+def output_cpp(objs, output_fd, options={}):
     """
     Given a tree of objects, output C++ code to the file-like object `output_fd`.
 
@@ -129,7 +129,6 @@ def output_cpp(objs, output_fd, options={}, noop=False):
     `parser.parse_objects`.
     :param output_fd: Writeable file to write the output to.
     :param options: options dictionary.
-    :param noop: Whether to generate no-op stubs instead of real metrics.
     """
 
     # Monkeypatch util.get_jinja2_template to find templates nearby
@@ -159,8 +158,7 @@ def output_cpp(objs, output_fd, options={}, noop=False):
         template = get_metrics_template(
             options["get_metric_id"]
             if "get_metric_id" in options
-            else generate_metric_ids(objs, options),
-            noop,
+            else generate_metric_ids(objs, options)
         )
         objs = get_metrics(objs)
 

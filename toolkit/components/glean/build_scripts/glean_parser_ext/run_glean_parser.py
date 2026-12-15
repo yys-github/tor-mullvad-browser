@@ -13,7 +13,7 @@ import jinja2
 import jog
 import rust
 import typescript
-from buildconfig import substs, topsrcdir
+from buildconfig import topsrcdir
 from glean_parser import lint, metrics, parser, translate, util
 from glean_parser.lint import METRIC_CHECKS, CheckType, GlinterNit
 from glean_parser.pings import Ping
@@ -53,11 +53,7 @@ def get_deps():
     # Any imported python module is added as a dep automatically,
     # so we only need the index and the templates.
     return {
-        *[
-            str(p)
-            for p in (Path(os.path.dirname(__file__)) / "templates").rglob("*")
-            if p.is_file()
-        ],
+        *[str(p) for p in (Path(os.path.dirname(__file__)) / "templates").iterdir()],
     }
 
 
@@ -282,7 +278,6 @@ def main(cpp_fd, *args):
                 "get_metric_id": get_metric_id,
                 "standalone": is_standalone(header_name),
             },
-            noop=bool(substs.get("MOZ_GLEAN_NOOP")),
         )
 
     return get_deps()
@@ -307,13 +302,7 @@ def rust_metrics(rust_fd, *args):
 
     # We only need this info if we're dealing with pings.
     ping_names_by_app_id = {}
-    rust.output_rust(
-        all_objs,
-        rust_fd,
-        ping_names_by_app_id,
-        options,
-        noop=bool(substs.get("MOZ_GLEAN_NOOP")),
-    )
+    rust.output_rust(all_objs, rust_fd, ping_names_by_app_id, options)
 
     return get_deps()
 
@@ -426,9 +415,7 @@ def output_gifft_map(output_fd, probe_type, all_objs, cpp_fd, options):
     )
     env.filters["snake_case"] = lambda value: value.replace(".", "_").replace("-", "_")
     env.filters["Camelize"] = util.Camelize
-    template = env.get_template(
-        "noop/gifft.jinja2" if substs.get("MOZ_GLEAN_NOOP") else "gifft.jinja2"
-    )
+    template = env.get_template("gifft.jinja2")
     output_fd.write(
         template.render(
             ids_to_probes=ids_to_probes,

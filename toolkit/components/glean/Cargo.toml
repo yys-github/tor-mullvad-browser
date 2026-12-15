@@ -28,6 +28,3 @@ mozbuild = "0.1"
 disable_upload = []
 # Letting us know we're compiling with Gecko symbols.
 with_gecko = ["firefox-on-glean/with_gecko"]
-with_gecko = ["firefox-on-glean/with_gecko", "glean/gecko"]
-# Generated metrics are no-op stubs.
-noop = ["firefox-on-glean/noop"]

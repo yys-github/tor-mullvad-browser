@@ -4,24 +4,6 @@
 
 //! Helper macros for implementing the FFI API for metric types.
 
-/// What a lookup of a metric that doesn't exist does.
-///
-/// With the `noop` feature the generated metric maps are empty,
-/// so every lookup misses and the calling FFI function returns early.
-#[cfg(not(feature = "noop"))]
-macro_rules! missing_metric {
-    ($($arg:tt)*) => {
-        panic!($($arg)*)
-    };
-}
-
-#[cfg(feature = "noop")]
-macro_rules! missing_metric {
-    ($($arg:tt)*) => {
-        return Default::default()
-    };
-}
-
 /// Get a metric object by ID from the corresponding map, then
 /// execute the provided closure with it.
 ///
@@ -111,7 +93,7 @@ macro_rules! just_with_metric {
         } else {
             match $crate::metrics::__glean_metric_maps::$map.get(&$id.into()) {
                 Some($m) => $f,
-                None => missing_metric!("No metric for id {}", $id),
+                None => panic!("No metric for id {}", $id),
             }
         }
     };
@@ -163,7 +145,7 @@ macro_rules! just_labeled_with_metric {
             .expect("Read lock for labeled metric map was poisoned");
         match map.get(&$id.into()) {
             Some($m) => $f,
-            None => missing_metric!("No submetric for id {}", $id),
+            None => panic!("No submetric for id {}", $id),
         }
     }};
 }

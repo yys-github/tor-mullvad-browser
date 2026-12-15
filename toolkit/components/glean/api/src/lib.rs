@@ -4,8 +4,6 @@
 
 //! The public FOG APIs, for Rust consumers.
 
-#![cfg_attr(feature = "noop", allow(dead_code))]
-
 // Re-exporting for later use in generated code.
 pub extern crate chrono;
 pub extern crate once_cell;
