@@ -74,6 +74,9 @@ PREPROCESSED_IPDL_SOURCES += [
 ]
 
 if not CONFIG["MOZ_WEBGPU"]:
+    # dom/webgpu is not built, but PCanvasManager.ipdl uses webgpu::RawId.
+    # WebGPUTypes.h does not depend on the WebGPU bindings, so export it from
+    # here rather than patching the IPDL.
     EXPORTS.mozilla.webgpu += ["/dom/webgpu/ipc/WebGPUTypes.h"]
 
 LOCAL_INCLUDES += [

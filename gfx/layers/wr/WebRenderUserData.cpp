@@ -14,9 +14,6 @@
 #include "mozilla/layers/SharedSurfacesChild.h"
 #include "mozilla/layers/WebRenderBridgeChild.h"
 #include "mozilla/layers/WebRenderMessages.h"
-#ifdef MOZ_WEBGPU
-#  include "mozilla/webgpu/WebGPUChild.h"
-#endif
 #include "nsDisplayListInvalidation.h"
 #include "nsIFrame.h"
 
