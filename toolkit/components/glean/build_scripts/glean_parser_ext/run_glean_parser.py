@@ -282,6 +282,7 @@ def main(cpp_fd, *args):
                 "get_metric_id": get_metric_id,
                 "standalone": is_standalone(header_name),
             },
+            noop=bool(substs.get("MOZ_GLEAN_NOOP")),
         )
 
     return get_deps()
@@ -425,7 +426,9 @@ def output_gifft_map(output_fd, probe_type, all_objs, cpp_fd, options):
     )
     env.filters["snake_case"] = lambda value: value.replace(".", "_").replace("-", "_")
     env.filters["Camelize"] = util.Camelize
-    template = env.get_template("gifft.jinja2")
+    template = env.get_template(
+        "noop/gifft.jinja2" if substs.get("MOZ_GLEAN_NOOP") else "gifft.jinja2"
+    )
     output_fd.write(
         template.render(
             ids_to_probes=ids_to_probes,
