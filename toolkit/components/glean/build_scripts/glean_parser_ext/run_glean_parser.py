@@ -13,7 +13,7 @@ import jinja2
 import jog
 import rust
 import typescript
-from buildconfig import topsrcdir
+from buildconfig import substs, topsrcdir
 from glean_parser import lint, metrics, parser, translate, util
 from glean_parser.lint import METRIC_CHECKS, CheckType, GlinterNit
 from glean_parser.pings import Ping
@@ -53,7 +53,11 @@ def get_deps():
     # Any imported python module is added as a dep automatically,
     # so we only need the index and the templates.
     return {
-        *[str(p) for p in (Path(os.path.dirname(__file__)) / "templates").iterdir()],
+        *[
+            str(p)
+            for p in (Path(os.path.dirname(__file__)) / "templates").rglob("*")
+            if p.is_file()
+        ],
     }
 
 
@@ -302,7 +306,13 @@ def rust_metrics(rust_fd, *args):
 
     # We only need this info if we're dealing with pings.
     ping_names_by_app_id = {}
-    rust.output_rust(all_objs, rust_fd, ping_names_by_app_id, options)
+    rust.output_rust(
+        all_objs,
+        rust_fd,
+        ping_names_by_app_id,
+        options,
+        noop=bool(substs.get("MOZ_GLEAN_NOOP")),
+    )
 
     return get_deps()
 

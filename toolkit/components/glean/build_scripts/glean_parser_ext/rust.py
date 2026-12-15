@@ -227,7 +227,7 @@ def test_get_type(metric_type):
         return "UNSUPPORTED"
 
 
-def output_rust(objs, output_fd, ping_names_by_app_id, options={}):
+def output_rust(objs, output_fd, ping_names_by_app_id, options={}, noop=False):
     """
     Given a tree of objects, output Rust code to the file-like object `output_fd`.
 
@@ -237,6 +237,7 @@ def output_rust(objs, output_fd, ping_names_by_app_id, options={}):
     :param ping_names_by_app_id: A map of app_ids to lists of ping names.
                                  Used to determine which custom pings to register.
     :param options: options dictionary, presently unused.
+    :param noop: Whether to generate no-op stubs instead of real metrics.
     """
 
     # Monkeypatch util.snake_case for the templates to use
@@ -313,7 +314,7 @@ def output_rust(objs, output_fd, ping_names_by_app_id, options={}):
         template_filename = "rust_pings.jinja2"
         objs = {"pings": objs["pings"]}
     else:
-        template_filename = "rust.jinja2"
+        template_filename = "noop/rust.jinja2" if noop else "rust.jinja2"
         objs = get_metrics(objs)
         for category_name, category_value in objs.items():
             for metric in category_value.values():
