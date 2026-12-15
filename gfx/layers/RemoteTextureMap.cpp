@@ -314,6 +314,7 @@ RemoteTextureOwnerClient::GetRecycledSharedSurface(
   return wrapper->mSharedSurface;
 }
 
+#ifdef MOZ_WEBGPU
 std::shared_ptr<webgpu::SharedTexture>
 RemoteTextureOwnerClient::GetRecycledSharedTexture(
     const gfx::IntSize& aSize, gfx::SurfaceFormat aFormat,
@@ -327,6 +328,7 @@ RemoteTextureOwnerClient::GetRecycledSharedTexture(
   MOZ_ASSERT(wrapper->mSharedTexture);
   return wrapper->mSharedTexture;
 }
+#endif
 
 StaticAutoPtr<RemoteTextureMap> RemoteTextureMap::sInstance;
 

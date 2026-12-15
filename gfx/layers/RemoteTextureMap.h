@@ -251,10 +251,12 @@ class RemoteTextureOwnerClient final {
       const gfx::IntSize& aSize, gfx::SurfaceFormat aFormat,
       SurfaceDescriptor::Type aType,
       RemoteTextureOwnerId aOwnerId = RemoteTextureOwnerId());
+#ifdef MOZ_WEBGPU
   std::shared_ptr<webgpu::SharedTexture> GetRecycledSharedTexture(
       const gfx::IntSize& aSize, gfx::SurfaceFormat aFormat,
       SurfaceDescriptor::Type aType,
       RemoteTextureOwnerId aOwnerId = RemoteTextureOwnerId());
+#endif
 
   const base::ProcessId mForPid;
 
