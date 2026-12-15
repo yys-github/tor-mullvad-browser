@@ -60,6 +60,9 @@ gkrust_features += ["glean_with_gecko"]
 if not CONFIG["MOZILLA_OFFICIAL"]:
     gkrust_features += ["glean_disable_upload"]
 
+if CONFIG["MOZ_GLEAN_NOOP"]:
+    gkrust_features += ["glean_noop"]
+
 if CONFIG["MOZ_ENABLE_DBUS"]:
     gkrust_features += ["with_dbus"]
 
