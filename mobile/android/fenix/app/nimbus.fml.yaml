@@ -700,10 +700,11 @@ features:
     defaults:
       - channel: nightly
         value:
-          enabled: true
+          #TB 45589: Fix screen rapidly flashing after loading webpage
+          enabled: false
       - channel: developer
         value:
-          enabled: true
+          enabled: false
 
   universal-edge-to-edge-wallpapers:
     description: >
