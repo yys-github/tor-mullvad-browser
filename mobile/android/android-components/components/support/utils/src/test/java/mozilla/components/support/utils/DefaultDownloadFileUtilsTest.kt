@@ -22,6 +22,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import mozilla.components.support.test.TorBrowserTest
 import mozilla.components.support.test.any
 import mozilla.components.support.test.argumentCaptor
 import mozilla.components.support.test.eq
@@ -40,6 +41,7 @@ import org.robolectric.annotation.Implements
 
 @RunWith(AndroidJUnit4::class)
 @Config(shadows = [ShadowFileProvider::class])
+@TorBrowserTest
 class DefaultDownloadFileUtilsTest {
     @Rule @JvmField val folder = TemporaryFolder()
 
