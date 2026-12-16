@@ -27,7 +27,7 @@ The step-by-step rebase process is detailed on the [Rebase Process](https://gitl
 
 ---
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Rebase"
 /label ~"Apps::Impact::High"
 /label ~"Priority::Blocker"

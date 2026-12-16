@@ -98,8 +98,7 @@ Godspeed! :pray:
 
 /confidential
 
-/label ~"Apps::Product::TorBrowser"
-/label ~"Apps::Product::MullvadBrowser"
+/label ~"Product::Base_Browser"
 /label ~"Apps::Type::Bug"
 /label ~"Priority::Blocker"
 /label ~"Emergency"

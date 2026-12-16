@@ -26,5 +26,5 @@ Whatever additional info, context, etc that would be helpful for uplifting -->
 
 ---
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Uplift"

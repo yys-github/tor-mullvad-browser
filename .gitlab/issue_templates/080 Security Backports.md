@@ -75,8 +75,7 @@
 ---
 
 /confidential
-/label ~"Apps::Product::TorBrowser"
-/label ~"Apps::Product::MullvadBrowser"
+/label ~"Product::Base_Browser"
 /label ~"Apps::Type::Backport"
 /label ~"Apps::Impact::High"
 /label ~"Priority::Blocker"

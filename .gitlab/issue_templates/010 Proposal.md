@@ -66,5 +66,5 @@ are there for users?
 
 ---
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Proposal"

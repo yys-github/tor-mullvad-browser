@@ -108,5 +108,5 @@ If the issue has been fixed in Firefox, do you know the Bugzilla issue number as
 
 ---
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::WebCompatibility"

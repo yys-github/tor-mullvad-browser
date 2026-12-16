@@ -25,5 +25,5 @@ and the expected behaviour of each
 
 ---
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Test"

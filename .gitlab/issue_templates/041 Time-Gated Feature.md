@@ -46,5 +46,5 @@ When should this feature be enabled and disabled?
 
 ---
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Feature"

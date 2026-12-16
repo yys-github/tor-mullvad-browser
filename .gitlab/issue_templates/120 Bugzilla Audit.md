@@ -14,8 +14,7 @@ Title:
 
 ---
 
-/label ~"esr-153"
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Audit"
 /label ~"Priority::Blocker"
 /milestone %"Tor Browser 16.0"

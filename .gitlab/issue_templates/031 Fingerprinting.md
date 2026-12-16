@@ -144,6 +144,6 @@ some other non-standard browser configuration?
 ---
 
 /confidential
-/label ~"Apps::Product::BaseBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Project 196"
 /label ~"Fingerprinting"

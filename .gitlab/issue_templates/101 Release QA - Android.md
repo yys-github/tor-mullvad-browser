@@ -107,7 +107,7 @@ Architectures:
 
 ---
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Test"
 /label ~"Apps::Impact::High"
 /label ~"Priority::Blocker"

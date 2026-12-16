@@ -41,5 +41,5 @@ When should this patchset be reverted?
 
 ---
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Chore"

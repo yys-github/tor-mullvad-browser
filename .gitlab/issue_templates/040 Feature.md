@@ -28,5 +28,5 @@ Provide an overview of the technical/implementation aspects of this feature
 
 ---
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Feature"

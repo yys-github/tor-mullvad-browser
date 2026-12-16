@@ -34,5 +34,5 @@ please ensure the title has the following format:
 
 ---
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Backport"
