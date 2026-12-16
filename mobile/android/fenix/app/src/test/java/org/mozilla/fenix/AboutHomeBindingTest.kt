@@ -18,12 +18,14 @@ import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.browser.state.state.createTab
 import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.concept.engine.utils.ABOUT_HOME_URL
+import mozilla.components.support.test.TorBrowserTest
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
+@TorBrowserTest
 class AboutHomeBindingTest {
     private val testDispatcher = StandardTestDispatcher()
 
