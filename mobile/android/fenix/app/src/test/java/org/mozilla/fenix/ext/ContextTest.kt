@@ -36,7 +36,7 @@ class ContextTest {
 
     private lateinit var mockContext: Context
     private val selectedLocale = Locale.Builder().setLanguage("ro").setRegion("RO").build()
-    private val appName = "Tor Browser Dev"
+    private val appName = "Firefox Preview"
 
     private val mockId: Int = 11
 
@@ -53,7 +53,7 @@ class ContextTest {
 
         val result = mockContext.getStringWithArgSafe(mockId, appName)
 
-        assertEquals("Incearca noul Tor Browser Dev", result)
+        assertEquals("Incearca noul Firefox Preview", result)
     }
 
     @Test
@@ -65,7 +65,7 @@ class ContextTest {
 
         val result = mockContext.getStringWithArgSafe(mockId, appName)
 
-        assertEquals("Try the new Tor Browser Dev", result)
+        assertEquals("Try the new Firefox Preview", result)
     }
 
     @Test
