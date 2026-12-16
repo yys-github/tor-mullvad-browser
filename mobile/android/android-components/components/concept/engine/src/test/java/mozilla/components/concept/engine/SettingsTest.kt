@@ -175,7 +175,7 @@ class SettingsTest {
                 queryParameterStrippingPrivateBrowsing = true,
                 queryParameterStrippingAllowList = "AllowList",
                 queryParameterStrippingStripList = "StripList",
-                emailTrackerBlockingPrivateBrowsing = false,
+                emailTrackerBlockingPrivateBrowsing = true,
             )
 
         assertFalse(defaultSettings.domStorageEnabled)
