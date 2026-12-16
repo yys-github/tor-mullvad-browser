@@ -3,8 +3,6 @@
 ## **Bookkeeping**
 
 - [ ] Link this issue to the appropriate [Release Prep](https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/issues/?sort=updated_desc&state=opened&label_name%5B%5D=Apps%3A%3AType%3A%3AReleasePreparation) issue.
-- [ ] Create "Firefox Release Review" issue for this version
-  - **NOTE**: We have issues open through Firefox 153 so this can be skipped until we get to Firefox 154
 
 ## **Rebase**
 
@@ -85,7 +83,9 @@ The step-by-step rebase process is detailed on the [Rebase Process](https://gitl
     - [ ] Send notification email to application-team about the rebase completion and new open branch
 ---
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Rebase"
 /label ~"Apps::Impact::High"
 /label ~"Priority::Blocker"
+/milestone %"Browser 17.0"
+/set_parent tpo/applications&17
