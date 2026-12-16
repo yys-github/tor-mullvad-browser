@@ -34,10 +34,6 @@
       - Change `Restricted` to `Anyone with the link`
     - Post link in an internal note on this issue
 - [ ] Assign requested reviewers to this issue
-  - **NOTE**: We currently have 3 blocks of reviewers in rotation:
-    - bea, boklm, ma1
-    - dan_b, henry-x, pierov
-    - clairehurst, morgan, jwilde
 - [ ] Set the issue's `Due Date` to 10 weeks after this version's "Beta starts" date or 2 weeks after the next ESR's "Beta starts" date (whichever is sooner)
   - **Release Calendar**: https://whattrainisitnow.com/calendar/
 
@@ -61,7 +57,9 @@
   - [ ] reviewer 2 <!-- replace with reviewer name :) -->
   - [ ] reviewer 3 <!-- replace with reviewer name :) -->
 
-/label ~"Apps::Product::TorBrowser"
+/label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Triage"
+/label ~"Apps::Impact::High"
 /label ~"Priority::Blocker"
-/milestone %"Tor Browser 16.0"
+/milestone %"Browser 17.0"
+/set_parent tpo/applications&22
