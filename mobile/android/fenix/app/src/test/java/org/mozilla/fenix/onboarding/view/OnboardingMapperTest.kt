@@ -4,7 +4,6 @@
 
 package org.mozilla.fenix.onboarding.view
 
-import mozilla.components.lib.crash.R as crashR
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.mozilla.fenix.R
@@ -16,7 +15,7 @@ class OnboardingMapperTest {
     fun `GIVEN a default browser page WHEN mapToOnboardingPageState is called THEN creates the expected OnboardingPageState`() {
         val expected =
             OnboardingPageState(
-                imageRes = crashR.drawable.mozac_lib_crash_notification,
+                imageRes = R.drawable.ic_onboarding_welcome,
                 title = "default browser title",
                 description = "default browser body with link text",
                 primaryButton = Action("default browser primary button text", unitLambda),
@@ -26,7 +25,7 @@ class OnboardingMapperTest {
         val onboardingPageUiData =
             OnboardingPageUiData(
                 type = OnboardingPageUiData.Type.DEFAULT_BROWSER,
-                imageRes = crashR.drawable.mozac_lib_crash_notification,
+                imageRes = R.drawable.ic_onboarding_welcome,
                 title = "default browser title",
                 description = "default browser body with link text",
                 primaryButtonLabel = "default browser primary button text",
@@ -49,7 +48,7 @@ class OnboardingMapperTest {
     fun `GIVEN a sync page WHEN mapToOnboardingPageState is called THEN creates the expected OnboardingPageState`() {
         val expected =
             OnboardingPageState(
-                imageRes = crashR.drawable.mozac_lib_crash_notification,
+                imageRes = R.drawable.ic_onboarding_sync,
                 title = "sync title",
                 description = "sync body",
                 primaryButton = Action("sync primary button text", unitLambda),
@@ -59,7 +58,7 @@ class OnboardingMapperTest {
         val onboardingPageUiData =
             OnboardingPageUiData(
                 type = OnboardingPageUiData.Type.SYNC_SIGN_IN,
-                imageRes = crashR.drawable.mozac_lib_crash_notification,
+                imageRes = R.drawable.ic_onboarding_sync,
                 title = "sync title",
                 description = "sync body",
                 primaryButtonLabel = "sync primary button text",

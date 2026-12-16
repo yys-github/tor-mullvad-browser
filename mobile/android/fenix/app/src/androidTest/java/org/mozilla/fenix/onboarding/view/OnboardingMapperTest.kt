@@ -4,7 +4,6 @@
 
 package org.mozilla.fenix.onboarding.view
 
-import mozilla.components.lib.crash.R as crashR
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -66,7 +65,7 @@ class OnboardingMapperTest {
 
     @Test
     fun termsOfServiceData_toPageUiData_returnsConvertedPage() {
-        val imageRes = crashR.drawable.mozac_lib_crash_notification
+        val imageRes = R.drawable.ic_firefox
         val title = "Terms of service card title"
         val description = "Terms of service card body"
         val primaryButtonLabel = "onboarding card primary button text"
@@ -303,7 +302,7 @@ class OnboardingMapperTest {
         val cardDataWithoutType =
             OnboardingCardData(
                 cardType = null,
-                imageRes = crashR.drawable.mozac_lib_crash_notification,
+                imageRes = R.drawable.ic_onboarding_sync,
                 title = StringHolder(null, "unknown card title"),
                 body = StringHolder(null, "unknown card body"),
                 primaryButtonLabel = StringHolder(null, "unknown card primary button text"),
@@ -329,7 +328,7 @@ class OnboardingMapperTest {
 private val defaultBrowserPageUiData =
     OnboardingPageUiData(
         type = OnboardingPageUiData.Type.DEFAULT_BROWSER,
-        imageRes = crashR.drawable.mozac_lib_crash_notification,
+        imageRes = R.drawable.mozac_lib_crash_notification,
         title = "default browser title",
         description = "default browser body",
         primaryButtonLabel = "default browser primary button text",
@@ -338,7 +337,7 @@ private val defaultBrowserPageUiData =
 private val syncPageUiData =
     OnboardingPageUiData(
         type = OnboardingPageUiData.Type.SYNC_SIGN_IN,
-        imageRes = crashR.drawable.mozac_lib_crash_notification,
+        imageRes = R.drawable.mozac_lib_crash_notification,
         title = "sync title",
         description = "sync body",
         primaryButtonLabel = "sync primary button text",
@@ -347,7 +346,7 @@ private val syncPageUiData =
 private val defaultBrowserCardData =
     OnboardingCardData(
         cardType = OnboardingCardType.DEFAULT_BROWSER,
-        imageRes = crashR.drawable.mozac_lib_crash_notification,
+        imageRes = R.drawable.mozac_lib_crash_notification,
         title = StringHolder(null, "default browser title"),
         body = StringHolder(null, "default browser body"),
         primaryButtonLabel = StringHolder(null, "default browser primary button text"),
@@ -360,7 +359,7 @@ private val defaultBrowserCardData =
 private val defaultBrowserCardDataNoDisqualifiers =
     OnboardingCardData(
         cardType = OnboardingCardType.DEFAULT_BROWSER,
-        imageRes = crashR.drawable.mozac_lib_crash_notification,
+        imageRes = R.drawable.mozac_lib_crash_notification,
         title = StringHolder(null, "default browser title"),
         body = StringHolder(null, "default browser body"),
         primaryButtonLabel = StringHolder(null, "default browser primary button text"),
@@ -373,7 +372,7 @@ private val defaultBrowserCardDataNoDisqualifiers =
 private val syncCardData =
     OnboardingCardData(
         cardType = OnboardingCardType.SYNC_SIGN_IN,
-        imageRes = crashR.drawable.mozac_lib_crash_notification,
+        imageRes = R.drawable.mozac_lib_crash_notification,
         title = StringHolder(null, "sync title"),
         body = StringHolder(null, "sync body"),
         primaryButtonLabel = StringHolder(null, "sync primary button text"),
@@ -386,7 +385,7 @@ private val syncCardData =
 private val syncCardDataNoConditions =
     OnboardingCardData(
         cardType = OnboardingCardType.SYNC_SIGN_IN,
-        imageRes = crashR.drawable.mozac_lib_crash_notification,
+        imageRes = R.drawable.mozac_lib_crash_notification,
         title = StringHolder(null, "sync title"),
         body = StringHolder(null, "sync body"),
         primaryButtonLabel = StringHolder(null, "sync primary button text"),
@@ -399,7 +398,7 @@ private val syncCardDataNoConditions =
 private val syncCardDataUnknownDisqualifier =
     OnboardingCardData(
         cardType = OnboardingCardType.SYNC_SIGN_IN,
-        imageRes = crashR.drawable.mozac_lib_crash_notification,
+        imageRes = R.drawable.ic_onboarding_customize_toolbar,
         title = StringHolder(null, "sync title"),
         body = StringHolder(null, "sync body"),
         primaryButtonLabel = StringHolder(null, "sync primary button text"),
