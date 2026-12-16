@@ -160,6 +160,7 @@
 #include "nsIURI.h"
 #include "nsIWidget.h"
 #include "nsLiteralString.h"
+#include "nsNSSComponent.h"
 #include "nsNetUtil.h"
 #include "nsPrintfCString.h"
 #include "nsServiceManagerUtils.h"
@@ -1668,6 +1669,13 @@ QuotaManager::Observer::Observe(nsISupports* aSubject, const char* aTopic,
           "profile-do-change!");
       return NS_OK;
     }
+
+    // tor-browser#45498: Make sure NSS is initialized to resolve an
+    // intermittent crash.
+    // Based on Bug 2079898 (we are not cherry-picking upstream commit as it has
+    // been backed out for breaking tests, but we think it is actually the
+    // correct solution for our problem).
+    QM_WARNONLY_TRY(OkIf(EnsureNSSInitializedChromeOrContent()));
 
     gBasePath = new nsString();
 
