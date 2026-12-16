@@ -111,3 +111,5 @@ Architectures:
 /label ~"Apps::Type::Test"
 /label ~"Apps::Impact::High"
 /label ~"Priority::Blocker"
+/milestone %"Browser 17.0"
+/set_parent tpo/applications&17

@@ -102,3 +102,5 @@ Godspeed! :pray:
 /label ~"Apps::Type::Bug"
 /label ~"Priority::Blocker"
 /label ~"Emergency"
+/milestone %"Browser 17.0"
+/set_parent tpo/applications&16

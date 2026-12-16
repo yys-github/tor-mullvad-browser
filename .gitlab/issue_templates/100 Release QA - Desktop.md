@@ -219,3 +219,5 @@ Please lay claim to a platform in the comments:
 /label ~"Apps::Type::Test"
 /label ~"Apps::Impact::High"
 /label ~"Priority::Blocker"
+/milestone %"Browser 17.0"
+/set_parent tpo/applications&17

@@ -31,3 +31,5 @@ The step-by-step rebase process is detailed on the [Rebase Process](https://gitl
 /label ~"Apps::Type::Rebase"
 /label ~"Apps::Impact::High"
 /label ~"Priority::Blocker"
+/milestone %"Browser 17.0"
+/set_parent tpo/applications&23

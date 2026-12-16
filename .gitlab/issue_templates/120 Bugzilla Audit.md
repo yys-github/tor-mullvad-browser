@@ -17,4 +17,5 @@ Title:
 /label ~"Product::Tor_Browser"
 /label ~"Apps::Type::Audit"
 /label ~"Priority::Blocker"
-/milestone %"Tor Browser 16.0"
+/milestone %"Browser 17.0"
+/set_parent tpo/applications&22
