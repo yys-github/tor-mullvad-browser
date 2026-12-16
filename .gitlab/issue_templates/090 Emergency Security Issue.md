@@ -32,12 +32,10 @@
   - [ ] **boklm** : build, packaging, signing, release
   - [ ] **clairehurst** : Android, macOS
   - [ ] **dan** : Android, macOS
-  - [ ] **henry** : accessibility, frontend, localisation
   - [ ] **jwilde** : windows, firefox internals
   - [ ] **ma1** : firefox internals
   - [ ] **pierov** : updater, fonts, localisation, general
   - [ ] **morgan** : signing, release
-  - [ ] **thorin** : fingerprinting
 - [ ] Other Engineering Teams
   - [ ] Networking (**ahf**, **dgoulet**)
   - [ ] Anti-Censorship (**meskio**, **cohosh**)
@@ -74,7 +72,6 @@ Sometimes fixes have side-effects: users lose their data, roadmaps need to be ad
 ### Communications
 
 - [ ] Start an initial email thread with the following people:
-  - [ ] **bella**
   - [ ] Relevant Applications Developers
   - [ ] **(Optional)** **micah**
     - if there are considerations or asks outside the Applications Team
@@ -91,10 +88,11 @@ Godspeed! :pray:
 
 ---
 
-/cc @bella
 /cc @ma1
-/cc @micah
+/cc @jwilde
 /cc @morgan
+/cc @edhg
+/cc @micah
 
 /confidential
 
