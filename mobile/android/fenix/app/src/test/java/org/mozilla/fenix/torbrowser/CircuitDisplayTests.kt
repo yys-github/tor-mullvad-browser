@@ -6,6 +6,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import mozilla.components.support.test.TorBrowserTest
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -17,6 +18,7 @@ import org.mozilla.fenix.settings.trustpanel.ui.IpAddresses
 import org.mozilla.fenix.settings.trustpanel.ui.Relay
 import org.mozilla.fenix.settings.trustpanel.ui.tryGetJSONArray
 
+@TorBrowserTest
 class CircuitDisplayTests {
     val exampleSinglePathCircuitNoJSON =
         CircuitsInfo(
