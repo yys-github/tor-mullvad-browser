@@ -3819,7 +3819,10 @@ void ObjectStoreAddOrPutRequestOp::StoredFileInfo::EnsureCipherKey() {
   nsCString keyId;
   keyId.AppendInt(fileInfo.Id());
 
-  fileManager.MutableCipherKeyManagerRef().Ensure(keyId);
+  auto res = fileManager.MutableCipherKeyManagerRef().Ensure(keyId);
+  // This is used in constructors. We do not have another way to enforce the
+  // error validation. Restore the previous behavior.
+  MOZ_RELEASE_ASSERT(res.isOk());
 }
 
 ObjectStoreAddOrPutRequestOp::StoredFileInfo::StoredFileInfo(
@@ -15648,10 +15651,11 @@ nsresult OpenDatabaseOp::DoDatabaseWork() {
         mDatabaseFilePath.ref(), mEnforcingQuota, mInPrivateBrowsing);
   }
 
-  Maybe<const CipherKey> maybeKey =
-      mInPrivateBrowsing
-          ? Some(fileManager->MutableCipherKeyManagerRef().Ensure())
-          : Nothing();
+  Maybe<CipherKey> maybeKey;
+  if (mInPrivateBrowsing) {
+    QM_TRY_UNWRAP(auto key, fileManager->MutableCipherKeyManagerRef().Ensure());
+    maybeKey = Some(key);
+  }
 
   MOZ_RELEASE_ASSERT(mInPrivateBrowsing == maybeKey.isSome());
 
@@ -16714,10 +16718,11 @@ void DeleteDatabaseOp::LoadPreviousVersion(nsIFile& aDatabaseFile) {
         mDatabaseFilePath.ref(), mEnforcingQuota, mInPrivateBrowsing);
   }
 
-  const auto maybeKey =
-      mInPrivateBrowsing
-          ? Some(fileManager->MutableCipherKeyManagerRef().Ensure())
-          : Nothing();
+  Maybe<CipherKey> maybeKey;
+  if (mInPrivateBrowsing) {
+    QM_TRY_UNWRAP(auto key, fileManager->MutableCipherKeyManagerRef().Ensure(), QM_VOID);
+    maybeKey = Some(key);
+  }
 
   MOZ_RELEASE_ASSERT(mInPrivateBrowsing == maybeKey.isSome());
 

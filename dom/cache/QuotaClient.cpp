@@ -237,7 +237,10 @@ Result<UsageInfo, nsresult> CacheQuotaClient::InitOrigin(
     Maybe<CipherKey> maybeCipherKey;
     auto cipherKeyManager = GetOrCreateCipherKeyManager(aOriginMetadata);
     if (cipherKeyManager) {
-      maybeCipherKey = Some(cipherKeyManager->Ensure());
+      auto key = cipherKeyManager->Ensure();
+      if (key.isOk()) {
+        maybeCipherKey = Some(key.unwrap());
+      }
     }
     return maybeCipherKey;
   }();

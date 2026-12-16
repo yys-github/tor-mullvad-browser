@@ -81,8 +81,15 @@ Maybe<CipherKey> GetOrCreateCipherKey(NotNull<Context*> aContext,
 
   auto& cipherKeyManager = aContext->MutableCipherKeyManagerRef();
 
-  return aCreate ? Some(cipherKeyManager.Ensure(bodyIdStr))
-                 : cipherKeyManager.Get(bodyIdStr);
+  if (aCreate) {
+    auto key = cipherKeyManager.Ensure(bodyIdStr);
+    if (key.isOk()) {
+      return Some(key.unwrap());
+    }
+    return Nothing{};
+  }
+
+  return cipherKeyManager.Get(bodyIdStr);
 }
 
 // An Action that is executed when a Context is first created.  It ensures that
@@ -1075,6 +1082,9 @@ class Manager::CachePutAllAction final : public DBAction {
     Maybe<CipherKey> maybeKey =
         GetOrCreateCipherKey(WrapNotNull(mManager->mContext), bodyId,
                              /* aCreate */ true);
+    if (!maybeKey) {
+      return NS_ERROR_NOT_AVAILABLE;
+    }
 
     QM_TRY_INSPECT(
         const auto& copyContext,

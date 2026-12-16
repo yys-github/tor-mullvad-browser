@@ -47,22 +47,20 @@ class CipherKeyManager {
     return lockedCipherKeys->MaybeGet(aKeyId);
   }
 
-  CipherKey Ensure(const nsACString& aKeyId = "default"_ns) {
+  Result<CipherKey, nsresult> Ensure(const nsACString& aKeyId = "default"_ns) {
     auto lockedCipherKeys = mCipherKeys.Lock();
 
     MOZ_ASSERT(!mInvalidated);
 
-    return lockedCipherKeys->LookupOrInsertWith(aKeyId, [] {
-      // Generate a new key if one corresponding to keyStoreId does not exist
-      // already.
+    auto maybeKey = lockedCipherKeys->MaybeGet(aKeyId);
+    if (maybeKey) {
+      return *maybeKey;
+    }
 
-      QM_TRY_RETURN(CipherStrategy::GenerateKey(), [](const auto&) {
-        // Bug1800110 Propagate the error to the caller rather than asserting.
-        MOZ_RELEASE_ASSERT(false);
-
-        return CipherKey{};
-      });
-    });
+    CipherKey key;
+    QM_TRY_UNWRAP(key, CipherStrategy::GenerateKey());
+    lockedCipherKeys->InsertOrUpdate(aKeyId, key);
+    return key;
   }
 
   bool Invalidated() {

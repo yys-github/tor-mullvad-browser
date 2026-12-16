@@ -7081,7 +7081,8 @@ nsresult PrepareDatastoreOp::DatabaseWork() {
       auto cipherKeyManager =
           lsClient->GetOrCreateCipherKeyManager(mOriginMetadata);
       MOZ_RELEASE_ASSERT(cipherKeyManager);
-      mMaybeCipherKey = Some(cipherKeyManager->Ensure());
+      QM_TRY_UNWRAP(auto key, cipherKeyManager->Ensure());
+      mMaybeCipherKey = Some(key);
     }
 
     const UsageInfo usageInfo = quotaManager->GetUsageForClient(
@@ -8573,7 +8574,8 @@ Result<UsageInfo, nsresult> QuotaClient::InitOrigin(
   if (aOriginMetadata.mIsPrivate) {
     auto cipherKeyManager = GetOrCreateCipherKeyManager(aOriginMetadata);
     MOZ_RELEASE_ASSERT(cipherKeyManager);
-    maybeCipherKey = Some(cipherKeyManager->Ensure());
+    QM_TRY_UNWRAP(auto key, cipherKeyManager->Ensure());
+    maybeCipherKey = Some(key);
   }
 
   QM_TRY_INSPECT(
