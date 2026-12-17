@@ -110,14 +110,14 @@ def get_artifact_path(url, artifact, target, prefix="", log=lambda *args, **kwar
     # return an incorrect artifact. This should not happen often though and is
     # something we cannot address until artifact names are standardized on tbb.
     if len(files_per_os) == 0:
-        return f"{url}/{artifact}/{artifact_files[0]}"
+        return f"{url}/{path}/{artifact_files[0]}"
 
     elif len(files_per_os) == 1:
-        return f"{url}/{artifact}/{files_per_os[0]}"
+        return f"{url}/{path}/{files_per_os[0]}"
 
     matches = filter_files(files_per_os, target.cpu)
 
-    return f"{url}/{artifact}/{matches[0]}" if matches else None
+    return f"{url}/{path}/{matches[0]}" if matches else None
 
 
 TOR_PROJECT_TOOLCHAINS_URL = (

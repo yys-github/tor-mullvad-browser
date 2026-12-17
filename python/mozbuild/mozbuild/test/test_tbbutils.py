@@ -112,6 +112,25 @@ class TestGetArtifactPath(unittest.TestCase):
         self.assertEqual(result, f"{self.url}/{prefix}/artifact-1.zip")
         mock_list_files.assert_called_with(f"{self.url}/{prefix}?C=M;O=D")
 
+    @patch("mozbuild.tbbutils.list_files_http")
+    def test_artifact_with_prefix_multiple_files(self, mock_list_files):
+        prefix = "prefix"
+        cases = [
+            (["artifact-1.zip", "artifact-2.zip"], "artifact-1.zip"),
+            (["artifact-windows.zip", "artifact-linux.zip"], "artifact-linux.zip"),
+            (
+                ["artifact-linux-arm.zip", "artifact-linux-x86_64.zip"],
+                "artifact-linux-x86_64.zip",
+            ),
+        ]
+        for files, expected in cases:
+            with self.subTest(files=files):
+                mock_list_files.return_value = files
+                result = get_artifact_path(
+                    self.url, self.artifact, self.target, prefix=prefix
+                )
+                self.assertEqual(result, f"{self.url}/{prefix}/{expected}")
+
 
 class TestListFilesHttp(unittest.TestCase):
     def setUp(self):
