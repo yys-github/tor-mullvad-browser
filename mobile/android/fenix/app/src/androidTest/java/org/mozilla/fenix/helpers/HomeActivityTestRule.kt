@@ -29,8 +29,6 @@ import org.mozilla.fenix.helpers.TestHelper.mDevice
 import org.mozilla.fenix.onboarding.FenixOnboarding
 import org.mozilla.fenix.settings.PhoneFeature
 
-
-@TorBrowserTest
 /**
  * A [org.junit.Rule] to handle shared test set up for tests on [HomeActivity].
  *

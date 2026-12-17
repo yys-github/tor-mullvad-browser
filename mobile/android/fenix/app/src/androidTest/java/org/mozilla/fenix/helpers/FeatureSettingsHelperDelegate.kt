@@ -22,7 +22,6 @@ import org.mozilla.fenix.helpers.TestHelper.appContext
 import org.mozilla.fenix.settings.PhoneFeature
 import org.mozilla.fenix.utils.Settings
 
-@TorBrowserTest
 /** Helper for querying the status and modifying various features and settings in the application. */
 class FeatureSettingsHelperDelegate : FeatureSettingsHelper {
     /**
